@@ -1,13 +1,20 @@
-// Lõi tính toán thuần Kotlin/JVM, không phụ thuộc Android: test nhanh.
+// Lõi tính toán thuần Kotlin, dùng chung cho Android (jvm) và iOS, không phụ thuộc Android: test nhanh.
 plugins {
-    alias(libs.plugins.kotlinJvm)
+    alias(libs.plugins.kotlinMultiplatform)
 }
 
 kotlin {
     jvmToolchain(libs.versions.jvmTarget.get().toInt())
+    jvm()
+    iosArm64()
+    iosSimulatorArm64()
+
+    sourceSets {
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+    }
 }
 
-dependencies {
-    testImplementation(libs.kotlin.test)
-    testImplementation(libs.kotlin.test.junit)
-}
+// Giữ lệnh quen dùng `:core:test`.
+tasks.register("test") { dependsOn("jvmTest") }

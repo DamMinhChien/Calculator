@@ -21,3 +21,4 @@ plugins {
 
 include(":androidApp")
 include(":core")
+include(":shared")
