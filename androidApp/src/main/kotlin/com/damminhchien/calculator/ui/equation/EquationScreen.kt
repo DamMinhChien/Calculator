@@ -66,7 +66,7 @@ fun EquationScreen(settings: AppSettings, onBack: () -> Unit, modifier: Modifier
                     if (mode.kind == Kind.POLYNOMIAL) polynomialText(it, settings) else inequalityText(it, relation, settings)
                 }
             }
-            Text("Ô để trống được tính là 0. Nhập được biểu thức như 1/2, √(2).", style = MaterialTheme.typography.bodySmall)
+            Text("Ô để trống được tính là 0. Nhập được biểu thức như 1/2, 3*5.", style = MaterialTheme.typography.bodySmall)
             SelectionContainer { Text(result ?: "Nhập hệ số để xem kết quả", style = MaterialTheme.typography.headlineSmall) }
         }
     }
