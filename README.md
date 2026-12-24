@@ -15,7 +15,7 @@
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white)
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
 
-[Trang web](https://damminhchien.github.io/Calculator/) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Tự build](#tự-build-từ-mã-nguồn) · [Đóng góp](CONTRIBUTING.md)
+[Trang web](https://calculator.devtoools.tech/) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Tự build](#tự-build-từ-mã-nguồn) · [Đóng góp](CONTRIBUTING.md)
 
 <img src="site/img/main.png" width="240" alt="Màn hình máy tính"> <img src="site/img/graph.png" width="240" alt="Đồ thị"> <img src="site/img/equation.png" width="240" alt="Giải phương trình">
 
@@ -40,7 +40,7 @@ Tải `Calculator.ipa` ở mục **Artifacts** (`calculator-ios-ipa`) của [lư
 
 ## Quyền riêng tư
 
-App không có quyền mạng, không thu thập dữ liệu. Chỉ xin quyền rung. [Chính sách đầy đủ](https://damminhchien.github.io/Calculator/privacy.html).
+App không có quyền mạng, không thu thập dữ liệu. Chỉ xin quyền rung. [Chính sách đầy đủ](https://calculator.devtoools.tech/privacy.html).
 
 ## Tự build từ mã nguồn
 

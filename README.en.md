@@ -27,7 +27,7 @@ On iOS, download `Calculator.ipa` from the artifacts of the latest [iOS CI run](
 
 ## Privacy
 
-No network permission, no data collection. See the [privacy policy](https://damminhchien.github.io/Calculator/privacy.html).
+No network permission, no data collection. See the [privacy policy](https://calculator.devtoools.tech/privacy.html).
 
 ## Build
 
