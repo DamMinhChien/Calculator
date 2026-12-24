@@ -56,11 +56,9 @@ fun EquationScreen(settings: AppSettings, onBack: () -> Unit, modifier: Modifier
             if (mode.kind == Kind.INEQUALITY) ChipRow(Relation.entries.map { it.symbol }, relationIndex, { relationIndex = it })
             val result = if (mode.kind == Kind.SYSTEM) {
                 SystemInputs(mode.size, cells, onChange)
-                val rows = systemKeys(mode.size).map { cells.values(it, settings) }
-                // Hàng bỏ trống hoàn toàn thì chưa giải.
-                rows.filterNotNull().takeIf { it.size == mode.size }?.let { systemText(it, settings) }
+                systemResult(mode.size, cells, settings)
             } else {
-                val keys = List(mode.size + 1) { "p${mode.size}_$it" }
+                val keys = polynomialKeys(mode.size)
                 PolynomialInputs(keys, cells, onChange)
                 cells.values(keys, settings)?.let {
                     if (mode.kind == Kind.POLYNOMIAL) polynomialText(it, settings) else inequalityText(it, relation, settings)
@@ -71,8 +69,6 @@ fun EquationScreen(settings: AppSettings, onBack: () -> Unit, modifier: Modifier
         }
     }
 }
-
-private fun systemKeys(size: Int) = List(size) { row -> List(size + 1) { column -> "s${size}_${row}_$column" } }
 
 private fun formula(mode: Mode, relation: Relation): String {
     if (mode.kind == Kind.SYSTEM) {

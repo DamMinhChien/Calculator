@@ -1,6 +1,7 @@
 package com.damminhchien.calculator
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.damminhchien.calculator.core.AngleUnit
 import com.damminhchien.calculator.core.EvalContext
@@ -24,21 +25,40 @@ data class AppSettings(
         EvalContext(angle, variables, ans, percentOfAdd, implicitMulTighter)
 }
 
-class SettingsStore(context: Context) {
-    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+private const val MAX_DIGITS = 15
+private const val MAX_DECIMALS = 9
+private const val DEFAULT_DECIMALS = 4
 
+internal fun digitRange(style: NumberStyle) = if (style == NumberStyle.FIX) 0..MAX_DECIMALS else 1..MAX_DIGITS
+
+/** Đổi giữa "số chữ số có nghĩa" và "số chữ số thập phân" thì đặt lại giá trị mặc định của kiểu mới. */
+internal fun AppSettings.withStyle(style: NumberStyle): AppSettings {
+    val sameMeaning = (style == NumberStyle.FIX) == (numberStyle == NumberStyle.FIX)
+    val next = when {
+        sameMeaning -> digits
+        style == NumberStyle.FIX -> DEFAULT_DECIMALS
+        else -> AppSettings().digits
+    }
+    return copy(numberStyle = style, digits = next.coerceIn(digitRange(style)))
+}
+
+class SettingsStore(private val prefs: SharedPreferences) {
+    constructor(context: Context) : this(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
+
+    /** Giá trị lưu bị hỏng (sai kiểu, ngoài phạm vi) thì dùng mặc định. */
     fun load(): AppSettings {
         val d = AppSettings()
+        val style = NumberStyle.entries.getOrElse(int("style", d.numberStyle.ordinal)) { d.numberStyle }
         return AppSettings(
-            angle = AngleUnit.entries[prefs.getInt("angle", d.angle.ordinal)],
-            resultAsFraction = prefs.getBoolean("fraction", d.resultAsFraction),
-            percentOfAdd = prefs.getBoolean("percentOfAdd", d.percentOfAdd),
-            implicitMulTighter = prefs.getBoolean("implicitMul", d.implicitMulTighter),
-            numberStyle = NumberStyle.entries[prefs.getInt("style", d.numberStyle.ordinal)],
-            digits = prefs.getInt("digits", d.digits),
-            groupDigits = prefs.getBoolean("group", d.groupDigits),
-            vibrate = prefs.getBoolean("vibrate", d.vibrate),
-            keepScreenOn = prefs.getBoolean("keepScreenOn", d.keepScreenOn),
+            angle = AngleUnit.entries.getOrElse(int("angle", d.angle.ordinal)) { d.angle },
+            resultAsFraction = boolean("fraction", d.resultAsFraction),
+            percentOfAdd = boolean("percentOfAdd", d.percentOfAdd),
+            implicitMulTighter = boolean("implicitMul", d.implicitMulTighter),
+            numberStyle = style,
+            digits = int("digits", d.digits).coerceIn(digitRange(style)),
+            groupDigits = boolean("group", d.groupDigits),
+            vibrate = boolean("vibrate", d.vibrate),
+            keepScreenOn = boolean("keepScreenOn", d.keepScreenOn),
         )
     }
 
@@ -53,4 +73,9 @@ class SettingsStore(context: Context) {
         putBoolean("vibrate", s.vibrate)
         putBoolean("keepScreenOn", s.keepScreenOn)
     }
+
+    private fun int(key: String, default: Int) = runCatching { prefs.getInt(key, default) }.getOrDefault(default)
+
+    private fun boolean(key: String, default: Boolean) =
+        runCatching { prefs.getBoolean(key, default) }.getOrDefault(default)
 }

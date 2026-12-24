@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
 import com.damminhchien.calculator.core.CalcException
 import com.damminhchien.calculator.core.Evaluator
+import com.damminhchien.calculator.core.FormatOptions
+import com.damminhchien.calculator.core.NumberFormatter
 
 private val screenPadding = 16.dp
 private val itemSpacing = 8.dp
@@ -50,6 +52,10 @@ fun evaluateInput(text: String, settings: AppSettings): Double? = try {
 } catch (expected: CalcException) {
     null
 }
+
+/** Như [NumberFormatter.format] nhưng kết quả tràn số thì báo chữ thay vì ném lỗi làm sập app. */
+internal fun formatResult(value: Double, options: FormatOptions): String =
+    if (value.isFinite()) NumberFormatter.format(value, options) else "Vượt phạm vi"
 
 @Composable
 fun NumberField(

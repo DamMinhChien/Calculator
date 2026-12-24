@@ -144,8 +144,8 @@ class Calculator(
             Command.SOLVE -> solve(settings)
             Command.UP -> browse(1)
             Command.DOWN -> browse(-1)
-            Command.LEFT -> move(editor.left())
-            Command.RIGHT -> move(editor.right())
+            Command.LEFT -> move(editor.left(), afterResult = editor.tokens.size)
+            Command.RIGHT -> move(editor.right(), afterResult = 0)
             Command.STO -> pending = Pending.STO
             Command.RCL -> pending = Pending.RCL
             Command.CLEAR_VARIABLES -> {
@@ -164,7 +164,7 @@ class Calculator(
 
     fun paste(text: String) {
         val parsed = ExpressionEditor.parse(text)
-        if (parsed == null) outcome = Outcome.Message("Không dán được") else insert(parsed.tokens)
+        if (parsed == null || parsed.tokens.isEmpty()) outcome = Outcome.Message("Không dán được") else insert(parsed.tokens)
     }
 
     fun recall(entry: HistoryEntry) {
@@ -223,18 +223,18 @@ class Calculator(
             added = tokens.map { it.replace(trigonometric, "$1h") }
             hyperbolic = false
         }
-        // Sau khi đã tính: toán tử nối tiếp Ans, còn lại bắt đầu biểu thức mới.
+        // Sau khi đã tính: toán tử nối tiếp Ans, còn lại bắt đầu biểu thức mới. Sau thông báo lỗi thì giữ biểu thức để sửa.
         val base = when {
-            outcome == null || editor.cursor != editor.tokens.size -> editor
+            outcome !is Outcome.Value || editor.cursor != editor.tokens.size -> editor
             added.first() in continuations -> ExpressionEditor(listOf("Ans"))
             else -> ExpressionEditor()
         }
         edit(base.insert(*added.toTypedArray()))
     }
 
-    private fun move(moved: ExpressionEditor) {
-        // Giữ nguyên biểu thức để sửa; con trỏ sang trái sau khi tính thì đứng ở cuối.
-        editor = if (outcome != null) editor.copy(cursor = if (moved.cursor < editor.cursor) editor.tokens.size else 0) else moved
+    /** [afterResult]: vị trí con trỏ khi đang hiện kết quả (trái về cuối, phải về đầu, chạm thì đúng chỗ chạm). */
+    private fun move(moved: ExpressionEditor, afterResult: Int = moved.cursor) {
+        editor = if (outcome != null) editor.copy(cursor = afterResult) else moved
         outcome = null
     }
 
@@ -316,8 +316,9 @@ class Calculator(
         }
     }
 
-    /** Giá trị của biểu thức hiện tại, rỗng thì lấy Ans. */
-    private fun current(settings: AppSettings) = if (editor.text.isEmpty()) memory.ans else value(editor.text, settings)
+    /** Đang hiện kết quả hoặc chưa gõ gì thì lấy Ans (tính lại sẽ sai với "Ans+1", "Ran#", phương trình). */
+    private fun current(settings: AppSettings) =
+        if (outcome is Outcome.Value || editor.text.isEmpty()) memory.ans else value(editor.text, settings)
 
     private fun useVariable(name: String, settings: AppSettings) {
         val action = pending
@@ -337,6 +338,7 @@ class Calculator(
     private fun addToMemory(sign: Double, settings: AppSettings) = guarded {
         val result = current(settings)
         val total = (memory.variables["M"] ?: 0.0) + sign * result
+        if (!total.isFinite()) throw CalcException(CalcError.MATH)
         update(memory.copy(variables = memory.variables + ("M" to total), ans = result))
         outcome = Outcome.Value(total, "M = ")
     }

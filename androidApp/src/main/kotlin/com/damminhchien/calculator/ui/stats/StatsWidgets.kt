@@ -12,18 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
-import com.damminhchien.calculator.AppSettings
-import com.damminhchien.calculator.core.NumberFormatter
-import com.damminhchien.calculator.ui.evaluateInput
-
-private val separators = Regex("[\\s;,]+")
-
-/** Đọc danh sách số ngăn cách bởi dấu cách, phẩy, chấm phẩy hoặc xuống dòng. */
-internal fun parseList(text: String, settings: AppSettings): List<Double> = text.split(separators)
-    .filter { it.isNotEmpty() }
-    .map { requireNotNull(evaluateInput(it, settings)) { "Giá trị không hợp lệ: $it" } }
-
-internal fun AppSettings.show(value: Double?): String = value?.let { NumberFormatter.format(it, formatOptions) } ?: "—"
 
 @Composable
 internal fun ListField(value: String, onValueChange: (String) -> Unit, label: String) {

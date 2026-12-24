@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
+import com.damminhchien.calculator.core.FormatOptions
 import com.damminhchien.calculator.core.NumberFormatter
 import com.damminhchien.calculator.ui.NumberField
 import com.damminhchien.calculator.ui.evaluateInput
@@ -53,6 +54,11 @@ internal fun HistoryDialog(
     )
 }
 
+private val editable = FormatOptions(digits = 15, groupDigits = false)
+
+/** Giữ đủ chữ số, không theo cài đặt hiển thị: bấm "Tính" không được làm tròn mất giá trị biến. */
+internal fun variableText(value: Double): String = NumberFormatter.format(value, editable)
+
 /** Hộp thoại CALC: nhập giá trị cho các biến có trong biểu thức. */
 @Composable
 internal fun ValuesDialog(
@@ -65,9 +71,7 @@ internal fun ValuesDialog(
 ) {
     val inputs = remember(variables) {
         mutableStateMapOf<String, String>().apply {
-            variables.forEach { name ->
-                put(name, NumberFormatter.format(current[name] ?: 0.0, settings.formatOptions.copy(groupDigits = false)))
-            }
+            variables.forEach { name -> put(name, variableText(current[name] ?: 0.0)) }
         }
     }
     val values = variables.associateWith { evaluateInput(inputs[it].orEmpty(), settings) }

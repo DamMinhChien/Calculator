@@ -7,9 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.damminhchien.calculator.AppSettings
-import com.damminhchien.calculator.core.stats.OneVariable
 import com.damminhchien.calculator.core.stats.Summary
-import kotlin.math.floor
 
 @Composable
 internal fun ColumnScope.OneVariableTab(settings: AppSettings) {
@@ -20,14 +18,6 @@ internal fun ColumnScope.OneVariableTab(settings: AppSettings) {
     if (data.isBlank()) return
     val result = runCatching { summarize(data, frequencies, settings) }
     Outcome(result) { SummaryRows(it, settings) }
-}
-
-private fun summarize(data: String, frequencies: String, settings: AppSettings): Summary {
-    val counts = parseList(frequencies, settings).map {
-        require(it >= 0 && it == floor(it)) { "Tần số phải là số nguyên không âm" }
-        it.toLong()
-    }
-    return OneVariable.summarize(parseList(data, settings), counts.ifEmpty { null })
 }
 
 @Composable

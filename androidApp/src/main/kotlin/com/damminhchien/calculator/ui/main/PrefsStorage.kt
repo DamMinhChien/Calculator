@@ -1,16 +1,17 @@
 package com.damminhchien.calculator.ui.main
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
 
-class PrefsStorage(context: Context) : CalcStorage {
-    private val prefs = context.getSharedPreferences("calculator", Context.MODE_PRIVATE)
+class PrefsStorage(private val prefs: SharedPreferences) : CalcStorage {
+    constructor(context: Context) : this(context.getSharedPreferences("calculator", Context.MODE_PRIVATE))
 
     override fun load() = Memory(
-        expression = prefs.getString("expression", "").orEmpty(),
+        expression = string("expression"),
         variables = ExpressionEditor.variableNames.filter { prefs.contains("var$it") }.associateWith { double("var$it") },
         ans = double("ans"),
-        history = prefs.getString("history", "").orEmpty().lines().mapNotNull { line ->
+        history = string("history").lines().mapNotNull { line ->
             line.split('\t').takeIf { it.size == 2 }?.let { HistoryEntry(it[0], it[1]) }
         },
     )
@@ -25,5 +26,9 @@ class PrefsStorage(context: Context) : CalcStorage {
         putString("history", memory.history.joinToString("\n") { "${it.expression}\t${it.result}" })
     }
 
-    private fun double(key: String) = Double.fromBits(prefs.getLong(key, 0L))
+    // Giá trị lưu bị hỏng (sai kiểu, NaN, vô cực) thì coi như chưa có.
+    private fun string(key: String) = runCatching { prefs.getString(key, null) }.getOrNull().orEmpty()
+
+    private fun double(key: String) =
+        runCatching { Double.fromBits(prefs.getLong(key, 0L)) }.getOrNull()?.takeIf { it.isFinite() } ?: 0.0
 }

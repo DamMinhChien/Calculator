@@ -9,10 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.damminhchien.calculator.AppSettings
-import com.damminhchien.calculator.core.stats.Distributions
 import com.damminhchien.calculator.ui.NumberField
-import com.damminhchien.calculator.ui.evaluateInput
-import kotlin.math.floor
 
 @Composable
 internal fun ColumnScope.DistributionTab(settings: AppSettings) {
@@ -29,13 +26,7 @@ private fun ColumnScope.Binomial(settings: AppSettings) {
     NumberField(n, { n = it }, "Số phép thử n")
     NumberField(p, { p = it }, "Xác suất p (ví dụ 1/6)")
     NumberField(k, { k = it }, "Số lần thành công k")
-    val inputs = listOf(n, p, k).map { evaluateInput(it, settings) }
-    val (trials, probability, successes) = inputs
-    if (trials == null || probability == null || successes == null) return
-    val result = runCatching {
-        require(trials == floor(trials) && successes == floor(successes)) { "n và k phải là số nguyên" }
-        Distributions.binomial(trials.toInt(), probability, successes.toInt())
-    }
+    val result = binomialResult(n, p, k, settings) ?: return
     Outcome(result) {
         ResultRow("P(X = k)", settings.show(it.equal))
         ResultRow("P(X ≤ k)", settings.show(it.atMost))
@@ -54,13 +45,7 @@ private fun ColumnScope.Normal(settings: AppSettings) {
     NumberField(sd, { sd = it }, "Độ lệch chuẩn σ")
     NumberField(from, { from = it }, "a")
     NumberField(to, { to = it }, "b (không bắt buộc)")
-    val mu = evaluateInput(mean, settings)
-    val sigma = evaluateInput(sd, settings)
-    val a = evaluateInput(from, settings)
-    val b = evaluateInput(to, settings)
-    if (mu == null || sigma == null || a == null) return
-    val result =
-        runCatching { Distributions.normalCdf(a, mu, sigma) to b?.let { Distributions.normalCdf(it, mu, sigma) } }
+    val result = normalResult(mean, sd, from, to, settings) ?: return
     Outcome(result) { (belowA, belowB) ->
         ResultRow("P(X ≤ a)", settings.show(belowA))
         ResultRow("P(X ≥ a)", settings.show(1 - belowA))
