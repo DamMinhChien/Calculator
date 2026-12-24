@@ -1,6 +1,6 @@
-name: Trang giới thiệu (GitHub Pages)
+name: Trang giới thiệu (kiểm tra)
 
-# Kiểm tra mọi thay đổi trong site/, và chỉ đăng lên GitHub Pages khi thay đổi đã nằm trên main.
+# Kiểm tra mọi thay đổi trong site/. Việc đăng trang do Vercel làm (vercel.json) khi main được push.
 on:
   push:
     branches: [main, dev]
@@ -46,25 +46,3 @@ jobs:
 
       - name: Có viewport cho điện thoại và máy tính bảng
         run: grep -q 'name="viewport"' site/index.html
-
-  dang-trang:
-    name: Đăng lên GitHub Pages
-    needs: kiem-tra
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: site
-      - id: deployment
-        uses: actions/deploy-pages@v5

@@ -30,7 +30,7 @@ git config core.hooksPath .githooks
 | `core/` | Pure Kotlin math: expression engine, solvers, matrices, statistics, units, graph sampling. Unit tested. |
 | `shared/` | Compose UI and app logic shared by Android and iOS. |
 | `androidApp/`, `iosApp/` | Platform shells. |
-| `site/` | Landing page, deployed to GitHub Pages from `main`. |
+| `site/` | Landing page, deployed by Vercel from `main`. |
 
 ## Never commit
 
