@@ -6,10 +6,13 @@ import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.pow
 import kotlin.math.round
+import kotlin.math.ulp
 
 private const val CANCEL_EPSILON = 1e-15
 private const val INTEGER_EPSILON = 1e-10
 private const val MAX_INTEGER = 1e15
+private const val INTEGER_ULPS = 2
+private const val REMAINDER_EPSILON = 1e-14
 private const val ROOT_DENOMINATOR = 1000L
 private const val CLEAN_DIGITS = 15
 
@@ -21,6 +24,14 @@ internal fun significant(value: Double, digits: Int = CLEAN_DIGITS): Double =
 internal fun add(a: Double, b: Double): Double {
     val sum = finite(a + b)
     return if (abs(sum) < maxOf(abs(a), abs(b)) * CANCEL_EPSILON) 0.0 else sum
+}
+
+/** Số dư cùng dấu với số chia; dư lệch số chia cỡ sai số làm tròn thì là 0 (0.3 mod 0.1 = 0). */
+internal fun modulo(a: Double, b: Double): Double {
+    if (b == 0.0) mathError("Divide by zero")
+    val remainder = a.mod(b)
+    val noise = maxOf(abs(a), abs(b)) * REMAINDER_EPSILON
+    return if (abs(remainder) <= noise || abs(b - remainder) <= noise) 0.0 else significant(remainder)
 }
 
 internal fun raise(base: Double, exponent: Double): Double {
@@ -36,7 +47,7 @@ internal fun raise(base: Double, exponent: Double): Double {
 /** Số nguyên gần value (bỏ qua nhiễu làm tròn), lỗi nếu không phải số nguyên. */
 internal fun integer(value: Double, error: CalcError = CalcError.MATH): Long {
     val nearest = round(value)
-    if (abs(value) > MAX_INTEGER || abs(value - nearest) > INTEGER_EPSILON * maxOf(1.0, abs(value))) {
+    if (abs(value) > MAX_INTEGER || abs(value - nearest) > INTEGER_EPSILON + INTEGER_ULPS * value.ulp) {
         throw CalcException(error, "Integer required")
     }
     return nearest.toLong()

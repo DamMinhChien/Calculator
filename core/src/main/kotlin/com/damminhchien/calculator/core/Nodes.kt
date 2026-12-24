@@ -14,7 +14,7 @@ internal fun interface Node {
 }
 
 /** Giữ riêng để "a+b%" biết vế phải là phần trăm trần. */
-internal class PercentNode(private val child: Node) : Node {
+internal class PercentNode(val child: Node) : Node {
     fun ratio(scope: Scope) = child.eval(scope) / PERCENT
 
     override fun eval(scope: Scope) = ratio(scope)

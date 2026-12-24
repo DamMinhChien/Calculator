@@ -62,7 +62,7 @@ internal class Parser(private val tokens: List<Token>, private val context: Eval
             when (operator) {
                 "×" -> a * b
                 "÷" -> if (b == 0.0) mathError("Divide by zero") else a / b
-                else -> if (b == 0.0) mathError("Divide by zero") else a.mod(b)
+                else -> modulo(a, b)
             },
         )
     }
@@ -82,7 +82,7 @@ internal class Parser(private val tokens: List<Token>, private val context: Eval
     }
 
     private fun negate(child: Node): Node = if (child is PercentNode) {
-        PercentNode { -child.eval(it) * HUNDRED }
+        PercentNode(negate(child.child))
     } else {
         Node { -child.eval(it) }
     }
@@ -207,7 +207,6 @@ internal class Parser(private val tokens: List<Token>, private val context: Eval
     private fun syntaxError(): Nothing = throw CalcException(CalcError.SYNTAX)
 
     private companion object {
-        const val HUNDRED = 100.0
         val constants = setOf("π", "e", "Ans", "Ran#")
     }
 }

@@ -11,6 +11,7 @@ import kotlin.math.ulp
 
 private const val QUARTERS = 4
 private const val ULP_TOLERANCE = 4
+private const val LARGEST_NOISE = 1e-9
 
 private val AngleUnit.halfTurn: Double
     get() =
@@ -25,7 +26,7 @@ private fun wave(value: Double, unit: AngleUnit, quarter: Int): Double {
     if (unit == AngleUnit.RAD) {
         val result = if (quarter == 0) sin(value) else cos(value)
         // sin(π), cos(π÷2) phải ra đúng 0.
-        return if (abs(result) <= ULP_TOLERANCE * value.ulp) 0.0 else result
+        return if (abs(result) <= minOf(ULP_TOLERANCE * value.ulp, LARGEST_NOISE)) 0.0 else result
     }
     val right = unit.halfTurn / 2
     val reduced = value % (right * QUARTERS)

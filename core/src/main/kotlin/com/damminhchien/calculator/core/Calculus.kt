@@ -10,6 +10,9 @@ private const val MAX_UNRESOLVED = 1e-6
 private const val INTEGRAL_DIGITS = 11
 private const val DERIVATIVE_DIGITS = 10
 private const val STEP = 1e-3
+private const val SHRINK = 8
+private const val ATTEMPTS = 10
+private const val AGREEMENT = 1e-5
 private const val ZERO = 1e-11
 private const val SIMPSON_WEIGHT = 4
 private const val SIMPSON_DIVISOR = 6
@@ -36,13 +39,36 @@ internal fun series(
     return (first..last).fold(identity) { total, i -> combine(total, body.at(i.toDouble(), budget)) }
 }
 
-/** Sai phân trung tâm, ngoại suy Richardson. */
+/**
+ * Sai phân trung tâm, ngoại suy Richardson. Bước được thu nhỏ khi hai lần ước lượng lệch nhau
+ * hoặc bước vượt ra ngoài miền xác định (ví dụ ln(X) tại 0.001).
+ */
 internal fun derivative(body: Node, x: Double, budget: Budget): Double {
-    val step = STEP * maxOf(1.0, abs(x))
+    body.at(x, budget) // Hàm không xác định tại x thì không có đạo hàm.
 
     fun difference(h: Double) = (body.at(x + h, budget) - body.at(x - h, budget)) / (2 * h)
-    val fine = difference(step / 2)
-    return clean(fine + (fine - difference(step)) / (2 + 1), DERIVATIVE_DIGITS)
+    var step = STEP * maxOf(1.0, abs(x))
+    var best = 0.0
+    var bestError = Double.POSITIVE_INFINITY
+    var failure: CalcException? = null
+    var attempts = 0
+    while (attempts++ < ATTEMPTS) {
+        try {
+            val coarse = difference(step)
+            val fine = difference(step / 2)
+            val error = abs(fine - coarse)
+            if (error < bestError) {
+                bestError = error
+                best = fine + (fine - coarse) / (2 + 1)
+            }
+            if (error <= AGREEMENT * maxOf(1.0, abs(best))) break
+        } catch (e: CalcException) {
+            failure = e
+        }
+        step /= SHRINK
+    }
+    if (bestError.isInfinite()) throw failure ?: CalcException(CalcError.MATH)
+    return clean(best, DERIVATIVE_DIGITS)
 }
 
 private class Segment(val a: Double, val b: Double, val fa: Double, val fm: Double, val fb: Double) {

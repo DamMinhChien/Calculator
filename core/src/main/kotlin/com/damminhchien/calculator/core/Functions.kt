@@ -36,8 +36,9 @@ private val plainFunctions: Map<String, (Double) -> Double> =
         "√" to ::sqrt,
         "³√" to ::cbrt,
         "abs" to { v -> abs(v) },
-        "floor" to ::floor,
-        "ceil" to ::ceil,
+        // Làm tròn 15 chữ số trước, để floor((0.1+0.7)×10) = 8.
+        "floor" to { v -> floor(significant(v)) },
+        "ceil" to { v -> ceil(significant(v)) },
     )
 
 private fun binary(name: String): ((Double, Double) -> Double)? = when (name) {
@@ -50,7 +51,9 @@ private fun binary(name: String): ((Double, Double) -> Double)? = when (name) {
 
 private fun nthRoot(degree: Double, value: Double): Double {
     if (degree == 0.0) mathError("Zeroth root")
-    return significant(raise(value, 1 / degree))
+    // Căn bậc lẻ của số âm luôn xác định, kể cả bậc lớn hơn giới hạn mẫu số của raise().
+    val odd = degree % 2 != 0.0 && degree % 1 == 0.0
+    return significant(if (value < 0 && odd) -raise(-value, 1 / degree) else raise(value, 1 / degree))
 }
 
 private fun logarithm(base: Double, value: Double): Double {
