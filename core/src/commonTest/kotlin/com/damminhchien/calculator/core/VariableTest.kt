@@ -1,5 +1,6 @@
 package com.damminhchien.calculator.core
 
+import kotlin.math.E
 import kotlin.math.PI
 import kotlin.test.Test
 
@@ -26,12 +27,12 @@ class VariableTest {
     @Test
     fun constants() {
         exact(PI, "π")
-        exact(Math.E, "e")
+        exact(E, "e")
     }
 
     @Test
     fun eAndVariableEAreDistinct() {
-        exact(Math.E * 2, "eE", variables("E" to 2.0))
+        exact(E * 2, "eE", variables("E" to 2.0))
     }
 
     @Test

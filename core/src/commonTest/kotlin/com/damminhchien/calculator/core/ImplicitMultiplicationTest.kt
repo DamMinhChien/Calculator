@@ -1,5 +1,6 @@
 package com.damminhchien.calculator.core
 
+import kotlin.math.E
 import kotlin.math.PI
 import kotlin.test.Test
 
@@ -7,7 +8,7 @@ class ImplicitMultiplicationTest {
     @Test
     fun numberAndConstant() {
         check(2 * PI, "2π")
-        exact(2 * Math.E, "2e")
+        exact(2 * E, "2e")
     }
 
     @Test

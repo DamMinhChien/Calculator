@@ -1,5 +1,6 @@
 package com.damminhchien.calculator.core
 
+import kotlin.math.E
 import kotlin.math.PI
 import kotlin.test.Test
 
@@ -53,7 +54,7 @@ class CalculusTest {
     fun derivativeOfTranscendentals() {
         check(1.0, "d/dx(sin(X),0)", rad)
         check(PI / 180, "d/dx(sin(X),0)")
-        check(Math.E, "d/dx(e^X,1)")
+        check(E, "d/dx(e^X,1)")
         check(0.25, "d/dx(√(X),4)")
     }
 

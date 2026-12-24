@@ -40,7 +40,7 @@ class FractionTest {
 
     @Test
     fun irrational() {
-        assertNull(NumberFormatter.toFraction(Math.PI))
+        assertNull(NumberFormatter.toFraction(PI))
         assertNull(NumberFormatter.toFraction(kotlin.math.sqrt(2.0)))
         assertNull(NumberFormatter.toFraction(1e-20))
     }

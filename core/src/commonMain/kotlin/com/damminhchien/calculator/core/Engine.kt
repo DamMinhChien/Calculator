@@ -31,12 +31,10 @@ object Evaluator {
     /** Ném [CalcException] khi biểu thức sai hoặc kết quả không xác định; không bao giờ trả NaN hay vô cực. */
     fun evaluate(expression: String, context: EvalContext = EvalContext()): Double {
         if (expression.length > MAX_LENGTH) throw CalcException(CalcError.SYNTAX, "Expression too long")
-        return try {
+        return guardStack {
             val node = Parser(tokenize(expression), context).parse()
             val x = context.variables["X"] ?: 0.0
             finite(node.eval(Scope(x, Budget()))) + 0.0
-        } catch (e: StackOverflowError) {
-            throw CalcException(CalcError.SYNTAX, "Expression nested too deeply").apply { initCause(e) }
         }
     }
 

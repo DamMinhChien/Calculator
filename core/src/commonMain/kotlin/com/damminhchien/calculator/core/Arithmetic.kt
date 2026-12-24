@@ -1,7 +1,5 @@
 package com.damminhchien.calculator.core
 
-import java.math.BigDecimal
-import java.math.MathContext
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.pow
@@ -18,7 +16,7 @@ private const val CLEAN_DIGITS = 15
 
 /** Làm tròn theo số chữ số có nghĩa để xoá nhiễu nhị phân (0.5000000000000001 -> 0.5). */
 internal fun significant(value: Double, digits: Int = CLEAN_DIGITS): Double =
-    if (value.isFinite()) BigDecimal(value).round(MathContext(digits)).toDouble() else mathError()
+    if (value.isFinite()) Decimal.of(value).round(digits).toDouble() else mathError()
 
 /** Cộng, coi phần dư cỡ sai số làm tròn là 0 (0.1+0.2-0.3 = 0). */
 internal fun add(a: Double, b: Double): Double {

@@ -2,6 +2,7 @@ package com.damminhchien.calculator.core.convert
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private const val EPS = 1e-9
 
@@ -16,6 +17,6 @@ class UnitsTest {
 
     @Test
     fun everyCategoryHasUnits() {
-        UnitCategory.entries.forEach { assert(it.units.size >= 2) }
+        UnitCategory.entries.forEach { assertTrue(it.units.size >= 2) }
     }
 }

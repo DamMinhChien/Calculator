@@ -1,5 +1,8 @@
 package com.damminhchien.calculator.core
 
+import kotlin.math.E
+import kotlin.math.PI
+
 private const val MAX_DEPTH = 150
 
 /**
@@ -162,8 +165,8 @@ internal class Parser(private val tokens: List<Token>, private val context: Eval
             text.endsWith("(") -> call(text.dropLast(1))
             text == "X" -> Node { finite(it.x) }
             text in variableNames -> constant(context.variables[text] ?: 0.0)
-            text == "π" -> constant(Math.PI)
-            text == "e" -> constant(Math.E)
+            text == "π" -> constant(PI)
+            text == "e" -> constant(E)
             text == "Ans" -> constant(context.ans)
             text == "Ran#" -> Node { randomFraction() }
             else -> syntaxError()

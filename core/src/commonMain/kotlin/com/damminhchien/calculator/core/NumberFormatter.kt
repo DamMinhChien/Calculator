@@ -1,8 +1,5 @@
 package com.damminhchien.calculator.core
 
-import java.math.BigDecimal
-import java.math.MathContext
-import java.math.RoundingMode
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -29,26 +26,25 @@ private const val MAX_TERM = 1e15
 object NumberFormatter {
     /** Dấu thập phân luôn là ".", số mũ viết dạng "1.5×10^12". */
     fun format(value: Double, options: FormatOptions = FormatOptions()): String {
-        val number = BigDecimal.valueOf(finite(value))
-        val significant = MathContext(options.digits.coerceIn(1, MAX_DIGITS), RoundingMode.HALF_UP)
+        val number = Decimal.of(finite(value))
+        val significant = options.digits.coerceIn(1, MAX_DIGITS)
         val group = options.groupDigits
         return when (options.style) {
-            NumberStyle.NORM -> normal(number.round(significant), significant.precision, group)
+            NumberStyle.NORM -> normal(number.round(significant), significant, group)
             NumberStyle.FIX ->
                 if (abs(value) >= LARGEST_FIXED) {
-                    normal(number.round(MathContext(MAX_DIGITS)), MAX_DIGITS, group)
+                    normal(number.round(MAX_DIGITS), MAX_DIGITS, group)
                 } else {
                     val places = options.digits.coerceIn(0, MAX_DIGITS)
-                    plain(number.setScale(places, RoundingMode.HALF_UP), group)
+                    plain(number.roundToPlaces(places), places, group)
                 }
             NumberStyle.SCI -> {
                 val rounded = number.round(significant)
-                scientific(rounded, exponentOf(rounded), significant.precision, group)
+                scientific(rounded, rounded.exponent, significant - 1, group)
             }
             NumberStyle.ENG -> {
                 val rounded = number.round(significant)
-                val exponent = Math.floorDiv(exponentOf(rounded), ENGINEERING_STEP) * ENGINEERING_STEP
-                scientific(rounded, exponent, null, group)
+                scientific(rounded, rounded.exponent.floorDiv(ENGINEERING_STEP) * ENGINEERING_STEP, 0, group)
             }
         }
     }
@@ -74,41 +70,23 @@ object NumberFormatter {
         return if (value < 0) Fraction(-current.numerator, current.denominator) else current
     }
 
-    private fun exponentOf(number: BigDecimal) =
-        if (number.signum() == 0) 0 else number.precision() - number.scale() - 1
-
-    private fun normal(number: BigDecimal, digits: Int, group: Boolean): String {
-        if (number.signum() == 0) return "0"
-        val exponent = exponentOf(number)
+    private fun normal(number: Decimal, digits: Int, group: Boolean): String {
+        if (number.isZero) return "0"
+        val exponent = number.exponent
         return if (exponent >= digits || exponent < SMALLEST_PLAIN_EXPONENT) {
-            scientific(number, exponent, null, group)
+            scientific(number, exponent, 0, group)
         } else {
-            plain(number.stripTrailingZeros(), group)
+            plain(number, 0, group)
         }
     }
 
-    /** digits != null: đệm số 0 cho đủ chữ số có nghĩa (kiểu SCI). */
-    private fun scientific(number: BigDecimal, exponent: Int, digits: Int?, group: Boolean): String {
-        var mantissa = number.movePointLeft(exponent)
-        mantissa =
-            if (digits != null) {
-                mantissa.setScale(digits - 1, RoundingMode.HALF_UP)
-            } else {
-                mantissa.stripTrailingZeros()
-            }
-        return "${plain(mantissa, group)}×10^$exponent"
-    }
+    /** places: đệm số 0 cho phần định trị đủ số chữ số sau dấu chấm (kiểu SCI). */
+    private fun scientific(number: Decimal, exponent: Int, places: Int, group: Boolean): String =
+        "${plain(number.movePointLeft(exponent), places, group)}×10^$exponent"
 
-    private fun plain(number: BigDecimal, group: Boolean): String {
-        val text = number.abs().toPlainString()
-        val integerPart = text.substringBefore('.')
-        val grouped =
-            if (group) {
-                integerPart.reversed().chunked(GROUP).joinToString(" ").reversed()
-            } else {
-                integerPart
-            }
-        val sign = if (number.signum() < 0) "-" else ""
-        return sign + grouped + text.substring(integerPart.length)
+    private fun plain(number: Decimal, places: Int, group: Boolean): String {
+        val (whole, fraction) = number.unsignedParts(places)
+        val grouped = if (group) whole.reversed().chunked(GROUP).joinToString(" ").reversed() else whole
+        return number.sign + grouped + if (fraction.isEmpty()) "" else ".$fraction"
     }
 }
