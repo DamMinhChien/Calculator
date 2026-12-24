@@ -3,28 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Máy tính khoa học cho Android và iOS</title>
+<title>Máy tính khoa học — Android & iOS cho học sinh, sinh viên</title>
+<meta name="description" content="Máy tính khoa học mã nguồn mở: giải phương trình, ma trận, thống kê, đồ thị, đổi đơn vị. Chạy ngoại tuyến, không quảng cáo, không tài khoản.">
 <link rel="icon" href="img/logo.svg">
+<link rel="canonical" href="https://calculator.devtoools.tech/">
+<meta name="theme-color" content="#5B3DC8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Máy tính khoa học — Android & iOS cho học sinh, sinh viên">
+<meta property="og:description" content="Máy tính khoa học mã nguồn mở: giải phương trình, ma trận, thống kê, đồ thị, đổi đơn vị. Chạy ngoại tuyến, không quảng cáo, không tài khoản.">
+<meta property="og:url" content="https://calculator.devtoools.tech/">
+<meta property="og:image" content="https://calculator.devtoools.tech/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+d.classList.add('js');
+setTimeout(function(){if(!d.hasAttribute('data-ready'))d.classList.remove('js')},3000);})();
+</script>
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:#1c1f24;color:#e8e8ec;line-height:1.7}
-main{max-width:900px;margin:0 auto;padding:32px 20px}
-a{color:#b18cff}
-.btn{display:inline-block;background:#b18cff;color:#000;padding:12px 24px;border-radius:12px;font-weight:700;text-decoration:none}
-.shots{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:32px}
-.shots img{width:min(260px,100%);height:auto;border-radius:16px;border:1px solid #2a2e35}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#12142b;background:#fff}
+a{color:inherit;text-decoration:none}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+html{scroll-behavior:smooth}img{max-width:100%}
+html,body{overflow-x:clip}
+header,section,footer{padding-left:clamp(20px,5vw,32px)!important;padding-right:clamp(20px,5vw,32px)!important}
+.shot{width:min(230px,36vw);aspect-ratio:230/500;height:auto!important;border-width:clamp(5px,1.2vw,8px)!important;border-radius:clamp(24px,5vw,38px)!important}
+.shot.a{margin-bottom:calc(min(230px,36vw)*-0.4)!important}
+.shot.b{margin-top:calc(min(230px,36vw)*0.22)!important;margin-bottom:calc(min(230px,36vw)*-0.4)!important}
+.hero-phone{width:min(290px,72vw)!important;height:auto!important;aspect-ratio:290/620}
+.hero-halo{width:min(380px,92vw)!important;height:min(380px,92vw)!important;margin:0!important;transform:translate(-50%,-50%)}
+.panel{padding:clamp(24px,5vw,56px)!important;border-radius:clamp(28px,5vw,40px)!important;gap:clamp(28px,5vw,40px)!important}
+.sec-pad{padding-top:clamp(56px,9vw,90px)!important;padding-bottom:clamp(56px,9vw,90px)!important}
+.cta-logo{width:clamp(88px,18vw,150px)!important;height:auto!important}
+@media (max-width:760px){
+  .nav-links{display:none!important}
+  .btn-row>a{flex:1 1 100%;justify-content:center;text-align:center}
+  .cta-panel{flex-direction:column!important;align-items:center!important;flex-wrap:nowrap!important;text-align:center}
+  .cta-panel>div{flex:0 0 auto!important;width:100%}
+  .cta-logo{order:-1;width:72px!important}
+  footer{flex-wrap:nowrap!important;align-items:flex-start!important;gap:16px!important}
+  footer>div{flex:1 1 auto;min-width:0}
+  footer>a,footer>div>svg{flex:none}
+}
+.nl{padding:12px 2px}
+details summary{min-height:44px}
+@media (hover:hover){a:hover{opacity:.88}}@media (prefers-reduced-motion:no-preference){
+  .js [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .6s ease var(--d,0s),transform .6s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .js [data-rv].in{opacity:1;transform:none}
+  .hero-phone{animation:kb-float 6s ease-in-out infinite}
+  .hero-halo{animation:kb-breathe 7s ease-in-out infinite}
+  .btn-row>a,header a[href*="releases"]{transition:transform .15s ease}
+  .btn-row>a:active,header a[href*="releases"]:active{transform:scale(.96)}
+}
+@keyframes kb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes kb-breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Máy tính khoa học</h1>
-  <p>Cho học sinh cấp 3 và sinh viên: tính toán khoa học, giải phương trình, ma trận, thống kê, bảng giá trị, đổi đơn vị và đồ thị. Chạy ngoại tuyến, không quảng cáo.</p>
-  <p><a class="btn" href="https://github.com/DamMinhChien/Calculator/releases/latest">Tải APK</a> <a href="https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml">Bản iOS (IPA)</a></p>
-  <p><a href="https://github.com/DamMinhChien/Calculator">Mã nguồn</a> · <a href="privacy.html">Quyền riêng tư</a></p>
-  <div class="shots">
-    <img src="img/main.png" alt="Màn hình máy tính" width="1080" height="2400">
-    <img src="img/graph.png" alt="Đồ thị hàm số" width="1080" height="2400">
-    <img src="img/equation.png" alt="Giải phương trình" width="1080" height="2400">
+<div style="width:100%;background:#fff">
+
+<header style="max-width:1120px;margin:0 auto;padding:20px 32px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+  <a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px"><svg width="34" height="34" viewBox="24 20 60 68" aria-hidden="true"><rect x="24" y="20" width="60" height="68" rx="12" fill="#1c1f24"/><path fill="#d5e5e4" d="M32 28h44v18H32z"/><path fill="#b18cff" d="M32 52h12v11H32zM48 52h12v11H48zM32 68h12v11H32zM48 68h12v11H48z"/><path fill="#e88b4e" d="M64 52h12v27H64z"/></svg>Máy tính</a>
+  <nav class="nav-links" style="display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:15px;font-weight:500;color:#4b4f6b">
+    <a href="#tinh-nang" class="nl">Tính năng</a>
+    <a href="#man-hinh" class="nl">Màn hình</a>
+    <a href="#faq" class="nl">Hỏi đáp</a>
+    <a href="#lien-he" class="nl">Liên hệ</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:10px">
+    <a href="https://github.com/DamMinhChien/Calculator" aria-label="Mã nguồn trên GitHub" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #dfe1f3;display:flex;align-items:center;justify-content:center;color:#12142b"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <a href="https://github.com/DamMinhChien/Calculator/releases/latest" style="background:#5B3DC8;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px">Tải APK</a>
+    <a href="https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml" style="background:#12142b;color:#fff;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px">Tải IPA</a>
   </div>
-</main>
+</header>
+
+<section id="top" style="max-width:1120px;margin:0 auto;padding:24px 32px clamp(48px,8vw,90px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(28px,5vw,48px)">
+  <div style="flex:1 1 440px;min-width:0">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:#f1ecff;color:#5B3DC8;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px">Mã nguồn mở · Android 9+ &amp; iOS 16+</div>
+    <h1 style="margin:22px 0 0;font-size:clamp(38px,9.4vw,62px);line-height:1.08;letter-spacing:-0.03em;font-weight:800">Tính nhanh,<br>giải gọn,<br>học chắc.</h1>
+    <p style="margin:22px 0 0;font-size:clamp(17px,2.4vw,19px);line-height:1.6;color:#4b4f6b;max-width:460px">Máy tính khoa học cho học sinh cấp 3 và sinh viên: giải phương trình, ma trận, thống kê, đồ thị. Chạy ngoại tuyến, không quảng cáo, không tài khoản.</p>
+    <div class="btn-row" style="margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a href="https://github.com/DamMinhChien/Calculator/releases/latest" style="background:#5B3DC8;color:#fff;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Tải APK (Android)</a>
+      <a href="https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml" style="background:#12142b;color:#fff;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.32c.69-.84 1.15-2.01.1-3.17-.99.04-2.22.67-2.92 1.49-.63.73-1.18 1.92-1.03 3.06 1.12.09 2.27-.56 2.85-1.38z"/></svg>Tải IPA (iOS)</a>
+      <a href="https://github.com/DamMinhChien/Calculator" style="border:1.5px solid #dfe1f3;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Xem trên GitHub</a>
+    </div>
+  </div>
+  <div style="flex:1 1 340px;display:flex;justify-content:center">
+    <div style="position:relative;padding:36px 0">
+      <div class="hero-halo" style="position:absolute;left:50%;top:50%;width:380px;height:380px;border-radius:50%;background:#ece5ff"></div>
+      <div class="hero-phone" style="position:relative;width:290px;height:620px;box-sizing:border-box;border:10px solid #12142b;border-radius:46px;overflow:hidden;background:#1c1f24;box-shadow:0 30px 60px -20px rgba(18,20,43,.45)">
+        <img src="img/main.jpg" alt="Màn máy tính đang tính sin(30) ra 1/2" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tinh-nang" class="sec-pad" style="background:#f7f5ff;padding:90px 0">
+  <div style="max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box">
+    <div style="max-width:620px">
+      <div style="color:#5B3DC8;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Tính năng</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(30px,5.6vw,44px);line-height:1.12;letter-spacing:-0.025em;font-weight:800">Đủ cho bài trên lớp và ở giảng đường.</h2>
+    </div>
+    <div style="margin-top:48px;display:flex;flex-wrap:wrap;gap:20px">
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#f1e8ff;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><span style="background:#fff;color:#4b4f6b;border-radius:14px;padding:11px 16px;font-weight:700;font-size:20px;white-space:nowrap">sin 30°</span><span style="color:#5B3DC8;font-weight:800;font-size:24px" aria-hidden="true">→</span><span style="background:#5B3DC8;color:#fff;border-radius:14px;padding:11px 16px;font-weight:700;font-size:20px;white-space:nowrap">1/2</span></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Tính khoa học</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Bàn phím quen tay: SHIFT, ALPHA, phân số, lượng giác, log, căn, tích phân, đạo hàm, Σ.</p>
+      </article>
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#fff4e0;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><span style="background:#fff;color:#12142b;border-radius:14px;padding:11px 16px;font-weight:700;font-size:18px;white-space:nowrap">x² − 3x + 2 = 0</span><span style="background:#e88b4e;color:#12142b;border-radius:14px;padding:11px 16px;font-weight:700;font-size:18px;white-space:nowrap">x = 1; 2</span></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Giải phương trình</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Bậc 2, 3, 4; hệ 2 đến 4 ẩn; bất phương trình bậc 2 và 3.</p>
+      </article>
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#e4f1ff;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><svg width="190" height="110" viewBox="0 0 190 110" aria-hidden="true"><path d="M8 80h174M95 6v98" stroke="#9db4d8" stroke-width="2.5"/><path d="M45 10Q95 190 145 10" fill="none" stroke="#1f6fd6" stroke-width="5" stroke-linecap="round"/><g fill="#fff" stroke="#1f6fd6" stroke-width="3"><circle cx="68" cy="80" r="6"/><circle cx="122" cy="80" r="6"/></g></svg></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Đồ thị hàm số</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Vẽ nhiều hàm, tìm nghiệm, cực trị và giao điểm, chạm để xem tọa độ.</p>
+      </article>
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#e3f7ec;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><span style="font-weight:700;font-size:22px;color:#0b6b40;font-family:ui-monospace,Consolas,monospace;background:#fff;border-radius:14px;padding:12px 16px;line-height:1.5">19&nbsp;&nbsp;22<br>43&nbsp;&nbsp;50</span></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Ma trận</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Đến 4×4: cộng, nhân, chuyển vị, định thức, nghịch đảo, hạng.</p>
+      </article>
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#ffe6ec;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><svg width="170" height="90" viewBox="0 0 170 90" aria-hidden="true"><g fill="#e0245e"><rect x="6" y="56" width="20" height="30" rx="5"/><rect x="33" y="40" width="20" height="46" rx="5"/><rect x="60" y="10" width="20" height="76" rx="5"/><rect x="87" y="4" width="20" height="82" rx="5"/><rect x="114" y="30" width="20" height="56" rx="5"/><rect x="141" y="52" width="20" height="34" rx="5"/></g></svg></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Thống kê</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Một biến, hồi quy và các phân phối thường gặp.</p>
+      </article>
+      <article style="flex:1 1 270px;min-width:0;background:#fff;border-radius:28px;padding:20px 20px 28px;box-sizing:border-box">
+        <div style="height:150px;border-radius:20px;background:#eef0ff;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 16px;box-sizing:border-box"><span style="background:#fff;color:#4b4f6b;border-radius:14px;padding:11px 16px;font-weight:700;font-size:20px;white-space:nowrap">1 m</span><span style="color:#5B3DC8;font-weight:800;font-size:24px" aria-hidden="true">→</span><span style="background:#5B3DC8;color:#fff;border-radius:14px;padding:11px 16px;font-weight:700;font-size:20px;white-space:nowrap">3.28 foot</span></div>
+        <h3 style="margin:22px 8px 0;font-size:22px;font-weight:700">Đổi đơn vị &amp; bảng giá trị</h3>
+        <p style="margin:8px 8px 0;font-size:16px;line-height:1.55;color:#4b4f6b">Đổi độ dài, diện tích, khối lượng…; lập bảng f(X), g(X).</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div id="man-hinh"></div>
+<section style="max-width:1120px;margin:0 auto;padding:clamp(56px,9vw,90px) 32px clamp(56px,9vw,96px);box-sizing:border-box">
+  <div class="panel" style="background:#241a63;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:40px;overflow:hidden">
+    <div style="flex:1 1 360px;min-width:0">
+      <div style="color:#c3b5ff;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Đại số &amp; giải tích</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#fff">Nhìn thấy nghiệm, không chỉ tính ra.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:#d6cffc;max-width:420px">Giải phương trình rồi vẽ đồ thị để kiểm lại: nghiệm, đỉnh và giao điểm hiện ngay trên hình.</p><div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px"><span style="background:#3a2b8c;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">Bậc 2–4</span><span style="background:#3a2b8c;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">Hệ 4 ẩn</span><span style="background:#3a2b8c;color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:600">Bất phương trình</span></div>
+    </div><div style="flex:1 1 440px;display:flex;justify-content:center;gap:clamp(12px,3vw,24px);align-items:flex-end;flex-wrap:nowrap"><div class="shot a" style="box-sizing:border-box;border:8px solid #120d38;overflow:hidden;background:#1c1f24"><img src="img/graph.jpg" alt="Đồ thị hàm số bậc hai" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div><div class="shot b" style="box-sizing:border-box;border:8px solid #120d38;overflow:hidden;background:#1c1f24"><img src="img/equation.jpg" alt="Giải phương trình bậc hai" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div>
+  </div>
+</section>
+<section style="max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,40px) 32px clamp(56px,9vw,96px);box-sizing:border-box">
+  <div class="panel" style="background:#f7f5ff;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap-reverse;align-items:center;gap:40px;overflow:hidden">
+    <div style="flex:1 1 440px;display:flex;justify-content:center;gap:clamp(12px,3vw,24px);align-items:flex-end;flex-wrap:nowrap"><div class="shot a" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#1c1f24"><img src="img/matrix.jpg" alt="Nhân hai ma trận" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div><div class="shot b" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#1c1f24"><img src="img/stats.jpg" alt="Thống kê một biến" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div><div style="flex:1 1 360px;min-width:0">
+      <div style="color:#5B3DC8;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Ma trận &amp; thống kê</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#12142b">Nhập số, có kết quả.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:#4b4f6b;max-width:420px">Kết quả cập nhật ngay khi bạn gõ, không phải bấm qua nhiều menu.</p>
+    </div>
+  </div>
+</section>
+<section style="max-width:1120px;margin:0 auto;padding:clamp(0px,2vw,16px) 32px clamp(56px,9vw,96px);box-sizing:border-box">
+  <div class="panel" style="background:#fff6ec;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:40px;overflow:hidden">
+    <div style="flex:1 1 360px;min-width:0">
+      <div style="color:#a8521c;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Công cụ học tập</div>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#12142b">Bảng giá trị và đổi đơn vị.</h2>
+      <p style="margin:18px 0 0;font-size:17px;line-height:1.6;color:#4b4f6b;max-width:420px">Lập bảng cho hai hàm cùng lúc, đổi một giá trị sang mọi đơn vị cùng loại.</p>
+    </div><div style="flex:1 1 440px;display:flex;justify-content:center;gap:clamp(12px,3vw,24px);align-items:flex-end;flex-wrap:nowrap"><div class="shot a" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#1c1f24"><img src="img/table.jpg" alt="Bảng giá trị của hàm số" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div><div class="shot b" style="box-sizing:border-box;border:8px solid #12142b;overflow:hidden;background:#1c1f24"><img src="img/convert.jpg" alt="Đổi đơn vị độ dài" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div>
+  </div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:clamp(40px,8vw,80px) 32px 0;box-sizing:border-box">
+  <h2 style="margin:0;font-size:clamp(30px,5.6vw,44px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;text-align:center">Dùng được trong một phút.</h2>
+  <div style="margin-top:44px;display:flex;flex-wrap:wrap;gap:20px">
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#5B3DC8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">1</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Tải APK / IPA</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Lấy tệp APK cho Android ở Releases, hoặc IPA cho iOS ở Artifacts.</p>
+    </div>
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#5B3DC8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">2</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Cài vào máy</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Android: cho phép cài từ nguồn này. iOS: sideload bằng AltStore hoặc Sideloadly.</p>
+    </div>
+    <div style="flex:1 1 280px;min-width:0;border:1.5px solid #e4e6f7;border-radius:28px;padding:30px;box-sizing:border-box">
+      <div style="width:44px;height:44px;border-radius:50%;background:#5B3DC8;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center">3</div>
+      <h3 style="margin:20px 0 0;font-size:21px;font-weight:700">Bấm và tính</h3>
+      <p style="margin:8px 0 0;font-size:16px;line-height:1.55;color:#4b4f6b">Không tài khoản, không cần mạng. Mở app là dùng ngay.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="max-width:800px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
+  <h2 style="margin:0 0 28px;font-size:clamp(28px,5vw,40px);letter-spacing:-0.025em;font-weight:800">Câu hỏi thường gặp</h2>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Ứng dụng có miễn phí không?<span class="plus" style="color:#5B3DC8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Có. Mã nguồn mở theo giấy phép MIT, không quảng cáo, không mua trong ứng dụng.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Máy nào dùng được?<span class="plus" style="color:#5B3DC8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Android 9 (API 28) trở lên và iOS 16 trở lên. Bản iOS mới được kiểm trên trình giả lập, chưa thử trên iPhone thật.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Có cần mạng không?<span class="plus" style="color:#5B3DC8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Không. Ứng dụng Android không xin quyền mạng.</p>
+  </details>
+  <details style="border-top:1.5px solid #e4e6f7;border-bottom:1.5px solid #e4e6f7;padding:22px 0">
+    <summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:600">Có mang vào phòng thi được không?<span class="plus" style="color:#5B3DC8;font-size:28px;line-height:1;transition:transform .2s">+</span></summary>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.6;color:#4b4f6b">Không. Đây là ứng dụng trên điện thoại, dùng để học và làm bài ở nhà.</p>
+  </details>
+</section>
+
+<!-- LIÊN HỆ -->
+<section id="lien-he" style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
+  <div style="max-width:620px">
+    <div style="color:#5B3DC8;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase">Liên hệ</div>
+    <h2 style="margin:12px 0 0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-0.025em;font-weight:800">Cần hỗ trợ hoặc muốn góp ý?</h2>
+    <p style="margin:14px 0 0;font-size:17px;line-height:1.6;color:#4b4f6b">Nhắn trực tiếp cho tác giả. Báo lỗi kèm máy và phiên bản hệ điều hành sẽ được xử lý nhanh hơn.</p>
+  </div>
+  <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:16px">
+    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=damminhchien220204@gmail.com&amp;su=Calculator" target="_blank" rel="noopener" style="flex:1 1 270px;min-width:0;display:flex;align-items:center;gap:18px;border:1.5px solid #e4e6f7;border-radius:28px;padding:22px 24px;box-sizing:border-box;min-height:44px">
+      <span style="flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45,16.2l-5,2.75l-5,4.75L35,40h7c1.657,0,3-1.343,3-3V16.2z"/><path fill="#1e88e5" d="M3,16.2l3.614,1.71L13,23.7V40H6c-1.657,0-3-1.343-3-3V16.2z"/><polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/><path fill="#c62828" d="M3,12.298V16.2l10,7.5V11.2L9.876,8.859C9.132,8.301,8.228,8,7.298,8h0C4.924,8,3,9.924,3,12.298z"/><path fill="#fbc02d" d="M45,12.298V16.2l-10,7.5V11.2l3.124-2.341C38.868,8.301,39.772,8,40.702,8h0C43.076,8,45,9.924,45,12.298z"/></svg></span>
+      <span style="min-width:0"><span style="display:block;font-size:14px;color:#4b4f6b">Gmail · soạn thư mới</span><span style="display:block;font-size:19px;font-weight:700;overflow-wrap:anywhere">damminhchien220204@gmail.com</span></span>
+    </a>
+    <a href="https://zalo.me/0969783450" target="_blank" rel="noopener" style="flex:1 1 270px;min-width:0;display:flex;align-items:center;gap:18px;border:1.5px solid #e4e6f7;border-radius:28px;padding:22px 24px;box-sizing:border-box;min-height:44px">
+      <span style="flex:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0068ff"/><text x="24" y="31" text-anchor="middle" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="18" font-weight="800" fill="#fff">Zalo</text></svg></span>
+      <span style="min-width:0"><span style="display:block;font-size:14px;color:#4b4f6b">Zalo · mở cuộc trò chuyện</span><span style="display:block;font-size:19px;font-weight:700;overflow-wrap:anywhere">0969 783 450</span></span>
+    </a>
+  </div>
+</section>
+
+<section style="max-width:1120px;margin:0 auto;padding:clamp(64px,10vw,100px) 32px 0;box-sizing:border-box">
+  <div class="panel cta-panel" style="background:#5B3DC8;border-radius:40px;padding:56px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 style="margin:0;font-size:clamp(28px,5.4vw,42px);line-height:1.12;letter-spacing:-0.025em;font-weight:800;color:#fff">Thử ngay hôm nay.</h2>
+      <p style="margin:14px 0 0;font-size:18px;line-height:1.55;color:#e6e0ff">Miễn phí và mã nguồn mở.</p>
+      <div class="btn-row" style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px">
+        <a href="https://github.com/DamMinhChien/Calculator/releases/latest" style="background:#fff;color:#5B3DC8;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px">Tải APK (Android)</a>
+        <a href="https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml" style="background:#12142b;color:#fff;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px">Tải IPA (iOS)</a>
+        <a href="https://github.com/DamMinhChien/Calculator" style="color:#fff;border:1.5px solid #b7a8f5;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Mã nguồn</a>
+      </div>
+    </div>
+    <span class="cta-logo" style="display:block"><svg width="130" height="130" viewBox="24 20 60 68" aria-hidden="true"><rect x="24" y="20" width="60" height="68" rx="12" fill="#1c1f24"/><path fill="#d5e5e4" d="M32 28h44v18H32z"/><path fill="#b18cff" d="M32 52h12v11H32zM48 52h12v11H48zM32 68h12v11H32zM48 68h12v11H48z"/><path fill="#e88b4e" d="M64 52h12v27H64z"/></svg></span>
+  </div>
+</section>
+
+<footer style="max-width:1120px;margin:0 auto;padding:56px 32px 48px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <svg width="30" height="30" viewBox="24 20 60 68" aria-hidden="true"><rect x="24" y="20" width="60" height="68" rx="12" fill="#1c1f24"/><path fill="#d5e5e4" d="M32 28h44v18H32z"/><path fill="#b18cff" d="M32 52h12v11H32zM48 52h12v11H48zM32 68h12v11H32zM48 68h12v11H48z"/><path fill="#e88b4e" d="M64 52h12v27H64z"/></svg>
+    <div style="font-size:14px;color:#4b4f6b;line-height:1.5"><strong style="color:#12142b">Máy tính khoa học</strong><br>Tác giả <a href="https://github.com/DamMinhChien" style="text-decoration:underline;text-underline-offset:3px">Đàm Minh Chiến</a> · Giấy phép MIT · <a href="privacy.html" style="text-decoration:underline;text-underline-offset:3px">Quyền riêng tư</a></div>
+  </div>
+  <a href="https://github.com/DamMinhChien/Calculator" aria-label="Mã nguồn trên GitHub" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #dfe1f3;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+</footer>
+
+</div>
+<script>
+(function(){
+var d=document.documentElement;
+var sel='#top>div:first-child>*,#tinh-nang>div>div:first-child,#tinh-nang article,.panel,.shot,section>h2,#faq details,#lien-he>div:first-child,#lien-he a,section>div[style*="margin-top:44px"]>div';
+var els=[].slice.call(document.querySelectorAll(sel));
+els.forEach(function(e){
+  var i=[].indexOf.call(e.parentNode.children,e);
+  e.style.setProperty('--d',Math.min(i,5)*0.08+'s');
+  e.setAttribute('data-rv','');
+});
+d.setAttribute('data-ready','');
+if(!d.classList.contains('js'))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(x){
+  if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}
+});},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e){io.observe(e);});
+})();
+</script>
 </body>
 </html>
