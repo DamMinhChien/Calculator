@@ -8,7 +8,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.damminhchien.calculator.AppSettings
-import com.damminhchien.calculator.core.stats.Regression
 import com.damminhchien.calculator.core.stats.RegressionResult
 import com.damminhchien.calculator.core.stats.RegressionType
 import com.damminhchien.calculator.ui.NumberField
@@ -26,7 +25,7 @@ internal fun ColumnScope.RegressionTab(settings: AppSettings) {
     ListField(xs, { xs = it }, "Các giá trị x")
     ListField(ys, { ys = it }, "Các giá trị y (cùng thứ tự)")
     if (xs.isBlank() || ys.isBlank()) return
-    val result = runCatching { Regression.fit(type, parseList(xs, settings), parseList(ys, settings)) }
+    val result = fitRegression(type, xs, ys, settings)
     Outcome(result) { fit ->
         Coefficients(fit, settings)
         NumberField(at, { at = it }, "Dự đoán y tại x =")

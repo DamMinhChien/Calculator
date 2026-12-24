@@ -29,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
 import com.damminhchien.calculator.Screen
-import com.damminhchien.calculator.core.NumberFormatter
 import com.damminhchien.calculator.core.convert.MeasureUnit
 import com.damminhchien.calculator.core.convert.UnitCategory
 import com.damminhchien.calculator.ui.NumberField
@@ -45,9 +44,7 @@ fun ConverterScreen(settings: AppSettings, onBack: () -> Unit, modifier: Modifie
     var from by rememberSaveable { mutableStateOf(MeasureUnit.METER) }
     var to by rememberSaveable { mutableStateOf(MeasureUnit.KILOMETER) }
     val value = evaluateInput(input, settings)
-    val show = { unit: MeasureUnit ->
-        value?.let { "${NumberFormatter.format(from.convert(it, unit), settings.formatOptions)} ${unit.label}" } ?: "—"
-    }
+    val show = { unit: MeasureUnit -> convertedText(value, from, unit, settings) }
     ScreenScaffold(Screen.CONVERTER.title, onBack, modifier) {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(itemSpacing)) {
             ChoiceChips(UnitCategory.entries, category, { it.label }, {

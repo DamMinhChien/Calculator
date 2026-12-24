@@ -32,27 +32,12 @@ import com.damminhchien.calculator.AppSettings
 import com.damminhchien.calculator.Screen
 import com.damminhchien.calculator.core.AngleUnit
 import com.damminhchien.calculator.core.NumberStyle
+import com.damminhchien.calculator.digitRange
 import com.damminhchien.calculator.ui.CalcColors
 import com.damminhchien.calculator.ui.ScreenScaffold
+import com.damminhchien.calculator.withStyle
 
 private val sectionSpacing = 8.dp
-private const val MAX_DIGITS = 15
-private const val MAX_DECIMALS = 9
-private const val DEFAULT_DECIMALS = 4
-
-private fun digitRange(style: NumberStyle) = if (style == NumberStyle.FIX) 0..MAX_DECIMALS else 1..MAX_DIGITS
-
-/** Đổi giữa "số chữ số có nghĩa" và "số chữ số thập phân" thì đặt lại giá trị mặc định của kiểu mới. */
-private fun AppSettings.withStyle(style: NumberStyle): AppSettings {
-    val sameMeaning = (style == NumberStyle.FIX) == (numberStyle == NumberStyle.FIX)
-    val next = when {
-        sameMeaning -> digits
-        style == NumberStyle.FIX -> DEFAULT_DECIMALS
-        else -> AppSettings().digits
-    }
-    return copy(numberStyle = style, digits = next.coerceIn(digitRange(style)))
-}
-
 @Composable
 fun SettingsScreen(settings: AppSettings, onChange: (AppSettings) -> Unit, onBack: () -> Unit) {
     ScreenScaffold(Screen.SETTINGS.title, onBack) { SettingsContent(settings, onChange) }

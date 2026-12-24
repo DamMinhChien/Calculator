@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
 import com.damminhchien.calculator.core.NumberFormatter
 import com.damminhchien.calculator.ui.evaluateInput
+import com.damminhchien.calculator.ui.formatResult
 
 private val chipSpacing = 8.dp
 private const val MAX_DENOMINATOR = 10_000L
@@ -33,7 +34,7 @@ internal fun formatNumber(value: Double, settings: AppSettings): String {
     return if (fraction != null && fraction.denominator != 1L) {
         "${fraction.numerator}/${fraction.denominator}"
     } else {
-        NumberFormatter.format(value, settings.formatOptions)
+        formatResult(value, settings.formatOptions)
     }
 }
 

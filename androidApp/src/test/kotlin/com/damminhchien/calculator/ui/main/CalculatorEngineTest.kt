@@ -4,14 +4,6 @@ import com.damminhchien.calculator.AppSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-private class MemoryStorage(private var saved: Memory = Memory()) : CalcStorage {
-    override fun load() = saved
-
-    override fun save(memory: Memory) {
-        saved = memory
-    }
-}
-
 /** Chạy với Evaluator thật: chuỗi do bàn phím sinh ra phải được engine hiểu. */
 class CalculatorEngineTest {
     private val settings = AppSettings()
