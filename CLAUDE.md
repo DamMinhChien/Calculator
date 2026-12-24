@@ -10,3 +10,4 @@
 - Commit tiếng Việt, tiền tố Conventional Commits (`feat:`, `fix:`…); hook ở `.githooks`.
 - Build: `./gradlew :androidApp:assembleDebug`. Test: `./gradlew :core:test`. Lint: `./gradlew detekt`.
 - `.apm/` là nguồn của rule/skill/agent; `.claude/`, `.agents/`, `.codex/` là bản sinh.
+- Phát hành: skill `phat-hanh-calculator` (`scripts/release.sh`); khóa ký do chủ repo tạo bằng `scripts/tao-khoa-ky.ps1`.

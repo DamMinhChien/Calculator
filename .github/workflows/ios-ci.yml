@@ -1,0 +1,68 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Test, chạy thử và đóng gói IPA
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Unit test trên simulator
+        run: ./gradlew :core:iosSimulatorArm64Test
+
+      - name: Sinh project Xcode
+        run: |
+          brew install xcodegen
+          cd iosApp && xcodegen
+
+      - name: Build cho simulator, mở app và chụp màn hình
+        run: |
+          DEVICE_ID=$(xcrun simctl list devices available | grep "iPhone" | head -n 1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          xcodebuild build -project iosApp/Calculator.xcodeproj -scheme Calculator -destination "id=$DEVICE_ID" -derivedDataPath build/ios-sim CODE_SIGNING_ALLOWED=NO
+          xcrun simctl boot "$DEVICE_ID"
+          xcrun simctl bootstatus "$DEVICE_ID"
+          xcrun simctl install "$DEVICE_ID" build/ios-sim/Build/Products/Debug-iphonesimulator/Calculator.app
+          xcrun simctl launch "$DEVICE_ID" com.damminhchien.calculator
+          sleep 20
+          xcrun simctl spawn "$DEVICE_ID" launchctl list | grep com.damminhchien.calculator
+          xcrun simctl io "$DEVICE_ID" screenshot ios-main.png
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-screenshot
+          path: ios-main.png
+          retention-days: 7
+
+      - name: Đóng gói IPA cho máy thật (chưa ký, để sideload)
+        run: |
+          xcodebuild build -project iosApp/Calculator.xcodeproj -scheme Calculator -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/ios-device CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -R build/ios-device/Build/Products/Release-iphoneos/Calculator.app Payload/
+          zip -r Calculator.ipa Payload
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: calculator-ios-ipa
+          path: Calculator.ipa
+          retention-days: 30
