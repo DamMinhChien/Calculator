@@ -1,6 +1,6 @@
 # Tiêu chí bổ sung
 
-Tiêu chí phát sinh từ các buổi review cùng Chiến. Mã tiếp theo tiêu chí base (một số mã S đã bỏ vì gắn riêng stack VBDT, không dùng lại): `S1`, `S2`… (số vĩnh viễn, không đánh lại; S12 đã bỏ, không dùng lại).
+Tiêu chí phát sinh từ các buổi review cùng Chiến. Mã tiếp theo tiêu chí base (một số mã S đã bỏ, không dùng lại): `S1`, `S2`… (số vĩnh viễn, không đánh lại; S12 đã bỏ, không dùng lại).
 
 ## Mẫu một mục
 
@@ -142,7 +142,7 @@ Trước khi thêm: tiêu chí này có trùng hoặc đá với B1–B16 không
 - **Luật:** interface còn giữ lại (thoả S35) nằm cùng file với class implement, file đặt theo tên class: `PasswordHasher.cs` chứa `IPasswordHasher` rồi `PasswordHasher`. Không có file `I<Tên>.cs` riêng cho interface đó.
 - **Ca gốc:** `Security/IPasswordHasher.cs` (chỉ interface) + `Security/PasswordHasher.cs` (chỉ class); `Common/Interfaces/ICacheService.cs` tách khỏi `Services/FusionCacheService.cs`.
 - **Cách đúng:** `Security/PasswordHasher.cs` chứa cả hai; `Common/FusionCacheService.cs` chứa `ICacheService` và `FusionCacheService`.
-- **Vì sao:** dự án nhỏ, interface và implementation luôn đổi cùng nhau nên để chung một chỗ cho dễ đọc, như VBDT (`FusionCacheService.cs`, `EmailService.cs`). Chiến chốt (2026-11-27).
+- **Vì sao:** dự án nhỏ, interface và implementation luôn đổi cùng nhau nên để chung một chỗ cho dễ đọc. Chiến chốt (2026-11-27).
 
 
 ### S67 · Primary constructor, danh sách kế thừa viết cùng một hàng

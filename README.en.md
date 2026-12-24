@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md) | **English**
 
-A scientific calculator for Android aimed at high-school and university students. Offline, no ads. The interface is in Vietnamese.
+A scientific calculator for Android and iOS aimed at high-school and university students. Offline, no ads. The interface is in Vietnamese.
 
 ## Features
 
@@ -22,6 +22,8 @@ apksigner verify --print-certs calculator-1.0.0.apk
 ```
 
 Compare the hash with the `.sha256` file attached to the release.
+
+On iOS, download `Calculator.ipa` from the artifacts of the latest [iOS CI run](https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml) and sideload it (iOS 16+). The iOS build has not been tried on a real iPhone.
 
 ## Privacy
 

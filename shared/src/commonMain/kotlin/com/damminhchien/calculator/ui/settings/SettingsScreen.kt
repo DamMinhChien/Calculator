@@ -22,10 +22,8 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
@@ -39,18 +37,23 @@ import com.damminhchien.calculator.withStyle
 
 private val sectionSpacing = 8.dp
 @Composable
-fun SettingsScreen(settings: AppSettings, onChange: (AppSettings) -> Unit, onBack: () -> Unit) {
-    ScreenScaffold(Screen.SETTINGS.title, onBack) { SettingsContent(settings, onChange) }
+fun SettingsScreen(settings: AppSettings, onChange: (AppSettings) -> Unit, onBack: () -> Unit, versionName: String) {
+    ScreenScaffold(Screen.SETTINGS.title, onBack) { SettingsContent(settings, onChange, versionName) }
 }
 
 @Composable
-private fun SettingsContent(settings: AppSettings, onChange: (AppSettings) -> Unit, modifier: Modifier = Modifier) {
+private fun SettingsContent(
+    settings: AppSettings,
+    onChange: (AppSettings) -> Unit,
+    versionName: String,
+    modifier: Modifier = Modifier,
+) {
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(sectionSpacing)) {
         CalculationSection(settings, onChange)
         FormatSection(settings, onChange)
         DeviceSection(settings, onChange)
         OutlinedButton(onClick = { onChange(AppSettings()) }, modifier = Modifier.fillMaxWidth()) { Text("Khôi phục mặc định") }
-        AboutSection()
+        AboutSection(versionName)
     }
 }
 
@@ -101,14 +104,11 @@ private fun DeviceSection(settings: AppSettings, onChange: (AppSettings) -> Unit
 }
 
 @Composable
-private fun AboutSection(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val version =
-        remember(context) { context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty() }
+private fun AboutSection(versionName: String, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().padding(bottom = sectionSpacing), horizontalAlignment = Alignment.CenterHorizontally) {
         SectionHeader("Thông tin")
         Text("Máy tính khoa học", style = MaterialTheme.typography.titleMedium)
-        Text("Phiên bản $version", style = MaterialTheme.typography.bodySmall)
+        Text("Phiên bản $versionName", style = MaterialTheme.typography.bodySmall)
     }
 }
 

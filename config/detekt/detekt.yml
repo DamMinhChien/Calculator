@@ -1,5 +1,5 @@
 # Luật bổ sung trên bộ mặc định của detekt (buildUponDefaultConfig = true).
-# Quy ước như vbdt: luật code hiện tại chưa vi phạm thì để error (build đỏ khi có vi phạm mới);
+# Quy ước: luật code hiện tại chưa vi phạm thì để error (build đỏ khi có vi phạm mới);
 # vi phạm cũ nằm trong baseline.xml, dọn dần rồi tạo lại baseline.
 
 style:

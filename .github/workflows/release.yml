@@ -48,7 +48,7 @@ jobs:
       - name: Kiểm tra và test
         run: |
           for attempt in 1 2 3; do
-            ./gradlew detekt :core:test :androidApp:testDebugUnitTest && exit 0
+            ./gradlew detekt :core:test :shared:test && exit 0
             echo "::warning::Lần $attempt thất bại (có thể do Maven Central giới hạn tốc độ 429), thử lại sau $((attempt * 30))s"
             sleep $((attempt * 30))
           done

@@ -29,7 +29,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Unit test trên simulator
-        run: ./gradlew :core:iosSimulatorArm64Test
+        run: ./gradlew :core:iosSimulatorArm64Test :shared:iosSimulatorArm64Test
 
       - name: Sinh project Xcode
         run: |

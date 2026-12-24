@@ -15,7 +15,7 @@ You need JDK 21 and the Android SDK. Library versions live in `gradle/libs.versi
 ```powershell
 git config core.hooksPath .githooks
 ./gradlew :androidApp:assembleDebug
-./gradlew :core:test :androidApp:testDebugUnitTest
+./gradlew :core:test :shared:test
 ./gradlew detekt
 ```
 
@@ -28,7 +28,8 @@ git config core.hooksPath .githooks
 | Module | Role |
 |---|---|
 | `core/` | Pure Kotlin math: expression engine, solvers, matrices, statistics, units, graph sampling. Unit tested. |
-| `androidApp/` | Jetpack Compose UI. |
+| `shared/` | Compose UI and app logic shared by Android and iOS. |
+| `androidApp/`, `iosApp/` | Platform shells. |
 | `site/` | Landing page, deployed to GitHub Pages from `main`. |
 
 ## Never commit

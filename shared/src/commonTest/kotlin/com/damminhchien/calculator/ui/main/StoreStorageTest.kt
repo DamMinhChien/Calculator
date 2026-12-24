@@ -1,12 +1,12 @@
 package com.damminhchien.calculator.ui.main
 
-import com.damminhchien.calculator.FakePreferences
+import com.damminhchien.calculator.FakeStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class PrefsStorageTest {
-    private val prefs = FakePreferences()
-    private val storage = PrefsStorage(prefs)
+class StoreStorageTest {
+    private val prefs = FakeStore()
+    private val storage = StoreStorage(prefs)
 
     @Test
     fun emptyIsDefault() = assertEquals(Memory(), storage.load())
@@ -32,7 +32,7 @@ class PrefsStorageTest {
                 "expression" to 1,
                 "ans" to "x",
                 "varA" to Double.NaN.toRawBits(),
-                "history" to listOf("hỏng", "1\t1", "a\tb\tc").joinToString(System.lineSeparator()),
+                "history" to listOf("hỏng", "1\t1", "a\tb\tc").joinToString("\n"),
             ),
         )
         assertEquals(Memory(variables = mapOf("A" to 0.0), history = listOf(HistoryEntry("1", "1"))), storage.load())

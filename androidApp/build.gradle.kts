@@ -58,14 +58,6 @@ configure<ApplicationExtension> {
 }
 
 dependencies {
-    implementation(project(":core"))
+    implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.core)
-    implementation(libs.compose.runtime)
-    implementation(libs.compose.foundation)
-    implementation(libs.compose.material3)
-    implementation(libs.compose.ui)
-    implementation(libs.compose.material.icons.extended)
-    testImplementation(libs.kotlin.test)
-    testImplementation(libs.kotlin.test.junit)
 }

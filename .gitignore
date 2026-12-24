@@ -52,7 +52,7 @@ node_modules/
 .DS_Store
 
 # ==========================================
-# Agent tooling: .apm/ là nguồn, .claude/.agents/.codex là bản sinh (commit như LandManagement)
+# Agent tooling: .apm/ là nguồn, .claude/.agents/.codex là bản sinh
 # ==========================================
 apm_modules/
 .claude/settings.local.json

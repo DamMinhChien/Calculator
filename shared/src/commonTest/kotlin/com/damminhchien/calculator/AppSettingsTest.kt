@@ -6,7 +6,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class AppSettingsTest {
-    private val prefs = FakePreferences()
+    private val prefs = FakeStore()
     private val store = SettingsStore(prefs)
 
     @Test

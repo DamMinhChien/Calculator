@@ -28,7 +28,7 @@ echo "==> $CUR_NAME -> $VERSION, tag $TAG"
 if [ "$VERSION" != "$CUR_NAME" ]; then
   sed -i -E "s/^(android-versionName = \")[^\"]*(\")/\1$VERSION\2/; s/^(android-versionCode = \")[^\"]*(\")/\1$((CUR_CODE + 1))\2/" "$TOML"
 fi
-./gradlew detekt :core:test :androidApp:testDebugUnitTest :androidApp:assembleDebug
+./gradlew detekt :core:test :shared:test :androidApp:assembleDebug
 [ -z "$(git status --porcelain)" ] || git commit -qam "chore: nâng phiên bản lên $VERSION"
 
 trap 'git checkout -q dev 2>/dev/null || true' EXIT

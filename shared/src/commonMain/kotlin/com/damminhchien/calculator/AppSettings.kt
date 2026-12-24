@@ -1,8 +1,5 @@
 package com.damminhchien.calculator
 
-import android.content.Context
-import android.content.SharedPreferences
-import androidx.core.content.edit
 import com.damminhchien.calculator.core.AngleUnit
 import com.damminhchien.calculator.core.EvalContext
 import com.damminhchien.calculator.core.FormatOptions
@@ -42,40 +39,35 @@ internal fun AppSettings.withStyle(style: NumberStyle): AppSettings {
     return copy(numberStyle = style, digits = next.coerceIn(digitRange(style)))
 }
 
-class SettingsStore(private val prefs: SharedPreferences) {
-    constructor(context: Context) : this(context.getSharedPreferences("settings", Context.MODE_PRIVATE))
-
+class SettingsStore(private val store: KeyValueStore) {
     /** Giá trị lưu bị hỏng (sai kiểu, ngoài phạm vi) thì dùng mặc định. */
     fun load(): AppSettings {
         val d = AppSettings()
-        val style = NumberStyle.entries.getOrElse(int("style", d.numberStyle.ordinal)) { d.numberStyle }
+        val style = NumberStyle.entries.getOrElse(store.int("style") ?: d.numberStyle.ordinal) { d.numberStyle }
         return AppSettings(
-            angle = AngleUnit.entries.getOrElse(int("angle", d.angle.ordinal)) { d.angle },
-            resultAsFraction = boolean("fraction", d.resultAsFraction),
-            percentOfAdd = boolean("percentOfAdd", d.percentOfAdd),
-            implicitMulTighter = boolean("implicitMul", d.implicitMulTighter),
+            angle = AngleUnit.entries.getOrElse(store.int("angle") ?: d.angle.ordinal) { d.angle },
+            resultAsFraction = store.boolean("fraction") ?: d.resultAsFraction,
+            percentOfAdd = store.boolean("percentOfAdd") ?: d.percentOfAdd,
+            implicitMulTighter = store.boolean("implicitMul") ?: d.implicitMulTighter,
             numberStyle = style,
-            digits = int("digits", d.digits).coerceIn(digitRange(style)),
-            groupDigits = boolean("group", d.groupDigits),
-            vibrate = boolean("vibrate", d.vibrate),
-            keepScreenOn = boolean("keepScreenOn", d.keepScreenOn),
+            digits = (store.int("digits") ?: d.digits).coerceIn(digitRange(style)),
+            groupDigits = store.boolean("group") ?: d.groupDigits,
+            vibrate = store.boolean("vibrate") ?: d.vibrate,
+            keepScreenOn = store.boolean("keepScreenOn") ?: d.keepScreenOn,
         )
     }
 
-    fun save(s: AppSettings) = prefs.edit {
-        putInt("angle", s.angle.ordinal)
-        putBoolean("fraction", s.resultAsFraction)
-        putBoolean("percentOfAdd", s.percentOfAdd)
-        putBoolean("implicitMul", s.implicitMulTighter)
-        putInt("style", s.numberStyle.ordinal)
-        putInt("digits", s.digits)
-        putBoolean("group", s.groupDigits)
-        putBoolean("vibrate", s.vibrate)
-        putBoolean("keepScreenOn", s.keepScreenOn)
-    }
-
-    private fun int(key: String, default: Int) = runCatching { prefs.getInt(key, default) }.getOrDefault(default)
-
-    private fun boolean(key: String, default: Boolean) =
-        runCatching { prefs.getBoolean(key, default) }.getOrDefault(default)
+    fun save(s: AppSettings) = store.put(
+        mapOf(
+            "angle" to s.angle.ordinal,
+            "fraction" to s.resultAsFraction,
+            "percentOfAdd" to s.percentOfAdd,
+            "implicitMul" to s.implicitMulTighter,
+            "style" to s.numberStyle.ordinal,
+            "digits" to s.digits,
+            "group" to s.groupDigits,
+            "vibrate" to s.vibrate,
+            "keepScreenOn" to s.keepScreenOn,
+        ),
+    )
 }

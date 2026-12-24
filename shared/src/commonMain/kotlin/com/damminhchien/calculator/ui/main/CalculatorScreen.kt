@@ -1,9 +1,5 @@
 package com.damminhchien.calculator.ui.main
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,10 +25,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import com.damminhchien.calculator.AppSettings
+import com.damminhchien.calculator.Device
 import com.damminhchien.calculator.Screen
 import com.damminhchien.calculator.core.AngleUnit
 import com.damminhchien.calculator.ui.CalcColors
@@ -48,17 +43,17 @@ fun CalculatorScreen(
     settings: AppSettings,
     onSettingsChange: (AppSettings) -> Unit,
     onOpen: (Screen) -> Unit,
+    storage: CalcStorage,
+    device: Device,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    val view = LocalView.current
-    val calculator = remember { Calculator(PrefsStorage(context)) }
+    val calculator = remember { Calculator(storage) }
     var menuOpen by remember { mutableStateOf(false) }
     var historyOpen by remember { mutableStateOf(false) }
     var asked by remember { mutableStateOf<List<String>?>(null) }
     val toggleFraction = { onSettingsChange(settings.copy(resultAsFraction = !settings.resultAsFraction)) }
     val onKey: (Key) -> Unit = { key ->
-        if (settings.vibrate) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        if (settings.vibrate) device.tap()
         calculator.press(key, settings)?.let { effect ->
             when (effect) {
                 is Effect.Open -> onOpen(effect.screen)
@@ -66,7 +61,7 @@ fun CalculatorScreen(
                 Effect.Menu -> menuOpen = true
                 Effect.History -> historyOpen = true
                 Effect.ToggleFraction -> toggleFraction()
-                Effect.Copy, Effect.Paste -> useClipboard(context, calculator, settings, effect)
+                Effect.Copy, Effect.Paste -> useClipboard(device, calculator, settings, effect)
             }
         }
     }
@@ -134,12 +129,11 @@ fun CalculatorScreen(
     }
 }
 
-private fun useClipboard(context: Context, calculator: Calculator, settings: AppSettings, effect: Effect) {
-    val clipboard = context.getSystemService(ClipboardManager::class.java)
+private fun useClipboard(device: Device, calculator: Calculator, settings: AppSettings, effect: Effect) {
     if (effect == Effect.Copy) {
-        calculator.copyText(settings)?.let { clipboard.setPrimaryClip(ClipData.newPlainText("result", it)) }
+        calculator.copyText(settings)?.let(device::copy)
     } else {
-        clipboard.primaryClip?.getItemAt(0)?.text?.let { calculator.paste(it.toString()) }
+        device.paste()?.let(calculator::paste)
     }
 }
 

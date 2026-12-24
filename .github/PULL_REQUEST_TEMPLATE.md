@@ -5,7 +5,7 @@
 ## How it was tested
 
 - [ ] `./gradlew :androidApp:assembleDebug`
-- [ ] `./gradlew :core:test :androidApp:testDebugUnitTest`
+- [ ] `./gradlew :core:test :shared:test`
 - [ ] `./gradlew detekt`
 - [ ] Tried on an emulator or a real device (say so if not)
 
