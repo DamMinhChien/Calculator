@@ -45,7 +45,9 @@ private fun solveMonic(p: List<Double>): List<Complex> {
 private fun repeatedRoot(p: List<Double>): Double? = solveMonic(derivative(p).let { d -> d.map { it / d[0] } })
     .filter { it.isReal }
     .map { it.re }
-    .firstOrNull { x -> abs(evaluatePolynomial(p, x)) <= ZERO_TOLERANCE * evaluatePolynomial(p.map(::abs), abs(x)) }
+    // Nhiều ứng viên lọt ngưỡng (nghiệm sát nhau) thì lấy ứng viên sai số nhỏ nhất.
+    .minByOrNull { abs(evaluatePolynomial(p, it)) }
+    ?.takeIf { abs(evaluatePolynomial(p, it)) <= ZERO_TOLERANCE * evaluatePolynomial(p.map(::abs), abs(it)) }
 
 /** Chia đa thức cho (x - root). */
 private fun deflate(p: List<Double>, root: Double): List<Double> =

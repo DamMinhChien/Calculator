@@ -56,7 +56,9 @@ data class Matrix(val rows: List<List<Double>>) {
             }
             previous = a[k][k]
         }
-        return clean(sign * a[rowCount - 1][rowCount - 1])
+        val value = sign * a[rowCount - 1][rowCount - 1]
+        // Hạng đầy đủ nên định thức khác 0: không để khử nhiễu làm tròn giá trị rất nhỏ về 0.
+        return clean(value).takeIf { it != 0.0 } ?: value
     }
 
     /** null nếu ma trận suy biến. */
@@ -74,7 +76,8 @@ data class Matrix(val rows: List<List<Double>>) {
     }
 }
 
-internal class Reduced(val rows: List<List<Double>>, val pivots: List<Int>)
+/** [magnitudes]: cỡ của các số đã cộng dồn vào cột cuối mỗi hàng, dùng để ước lượng sai số làm tròn. */
+internal class Reduced(val rows: List<List<Double>>, val pivots: List<Int>, val magnitudes: List<Double>)
 
 /** Đưa về dạng bậc thang rút gọn; chỉ chọn trụ trong [pivotColumns] cột đầu. */
 internal fun reduce(source: List<List<Double>>, pivotColumns: Int): Reduced {
@@ -83,22 +86,26 @@ internal fun reduce(source: List<List<Double>>, pivotColumns: Int): Reduced {
         val scale = row.take(pivotColumns).maxOf(::abs).takeIf { it > 0 } ?: 1.0
         DoubleArray(row.size) { row[it] / scale }
     }.toTypedArray()
+    val magnitudes = DoubleArray(a.size) { abs(a[it].last()) }
     val pivots = mutableListOf<Int>()
     for (column in 0 until pivotColumns) {
         val top = pivots.size
         val best = (top until a.size).maxByOrNull { abs(a[it][column]) }
         if (best == null || abs(a[best][column]) <= PIVOT_TOLERANCE) continue
         a[top] = a[best].also { a[best] = a[top] }
+        magnitudes[top] = magnitudes[best].also { magnitudes[best] = magnitudes[top] }
         val pivot = a[top][column]
         for (j in a[top].indices) a[top][j] /= pivot
+        magnitudes[top] /= abs(pivot)
         for (i in a.indices) {
             val factor = a[i][column]
             if (i == top || factor == 0.0) continue
             for (j in a[i].indices) a[i][j] -= factor * a[top][j]
+            magnitudes[i] += abs(factor) * magnitudes[top]
         }
         pivots.add(column)
     }
-    return Reduced(a.map { it.toList() }, pivots)
+    return Reduced(a.map { it.toList() }, pivots, magnitudes.toList())
 }
 
 /** Khử sai số làm tròn: số sát một số có tối đa 10 chữ số thập phân thì lấy số đó. */
