@@ -1,0 +1,4 @@
+# Chỉ gửi trang tĩnh lên Vercel; mọi thứ khác (mã nguồn, .env, keystore) ở lại máy.
+/*
+!/site
+!/vercel.json

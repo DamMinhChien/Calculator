@@ -72,3 +72,6 @@ keystore.properties
 # Ảnh mẫu tham khảo và file nháp cục bộ của agent
 docs/*.jpg
 .superpowers/
+.vercel
+.env*
+!.env.example
