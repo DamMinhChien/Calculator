@@ -1,17 +1,19 @@
 package com.damminhchien.calculator
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,7 +37,8 @@ import com.damminhchien.calculator.ui.table.TableScreen
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val bars = SystemBarStyle.dark(Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         val store = SettingsStore(this)
         setContent { App(store, ::keepScreenOn) }
     }
@@ -59,17 +62,19 @@ private fun App(store: SettingsStore, onKeepScreenOn: (Boolean) -> Unit) {
     LaunchedEffect(settings.keepScreenOn) { keep(settings.keepScreenOn) }
     BackHandler(enabled = screen != Screen.CALCULATOR, onBack = back)
     AppTheme {
-        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding().imePadding()) {
-            holder.SaveableStateProvider(screen.name) {
-                when (screen) {
-                    Screen.CALCULATOR -> CalculatorScreen(settings, change, { screen = it })
-                    Screen.EQUATION -> EquationScreen(settings, back)
-                    Screen.MATRIX -> MatrixScreen(settings, back)
-                    Screen.STATISTICS -> StatisticsScreen(settings, back)
-                    Screen.TABLE -> TableScreen(settings, back)
-                    Screen.CONVERTER -> ConverterScreen(settings, back)
-                    Screen.GRAPH -> GraphScreen(settings, back)
-                    Screen.SETTINGS -> SettingsScreen(settings, change, back)
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Box(Modifier.safeDrawingPadding().imePadding()) {
+                holder.SaveableStateProvider(screen.name) {
+                    when (screen) {
+                        Screen.CALCULATOR -> CalculatorScreen(settings, change, { screen = it })
+                        Screen.EQUATION -> EquationScreen(settings, back)
+                        Screen.MATRIX -> MatrixScreen(settings, back)
+                        Screen.STATISTICS -> StatisticsScreen(settings, back)
+                        Screen.TABLE -> TableScreen(settings, back)
+                        Screen.CONVERTER -> ConverterScreen(settings, back)
+                        Screen.GRAPH -> GraphScreen(settings, back)
+                        Screen.SETTINGS -> SettingsScreen(settings, change, back)
+                    }
                 }
             }
         }
