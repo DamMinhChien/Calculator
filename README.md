@@ -17,7 +17,7 @@
 
 [Trang web](https://calculator.devtoools.tech/) · [Tính năng](#tính-năng) · [Cài đặt](#cài-đặt) · [Tự build](#tự-build-từ-mã-nguồn) · [Đóng góp](CONTRIBUTING.md)
 
-<img src="site/img/main.png" width="240" alt="Màn hình máy tính"> <img src="site/img/graph.png" width="240" alt="Đồ thị"> <img src="site/img/equation.png" width="240" alt="Giải phương trình">
+<img src="site/img/main.jpg" width="240" alt="Màn hình máy tính"> <img src="site/img/graph.jpg" width="240" alt="Đồ thị"> <img src="site/img/equation.jpg" width="240" alt="Giải phương trình">
 
 </div>
 
