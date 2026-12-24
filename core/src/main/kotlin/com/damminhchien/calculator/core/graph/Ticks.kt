@@ -13,6 +13,7 @@ private const val SCI_UPPER = 1e6
 private const val SCI_LOWER = 1e-4
 private const val MAX_TICKS = 1000
 private const val ZERO = 1e-12
+private const val STEP_SLACK = 1e-9
 
 /** Bước chia "đẹp" (1, 2, 5 × 10^n) để khoảng [range] có nhiều nhất chừng [targetCount] vạch. */
 fun niceStep(range: Double, targetCount: Int): Double {
@@ -30,8 +31,9 @@ fun niceStep(range: Double, targetCount: Int): Double {
 
 /** Các bội của [step] nằm trong [min, max]. */
 fun ticks(min: Double, max: Double, step: Double): List<Double> {
-    val first = ceil(min / step)
-    val count = floor(max / step) - first
+    // Nới một chút để sai số làm tròn (0.3 / 0.1 = 2.999…) không làm mất vạch ở mép.
+    val first = ceil(min / step - STEP_SLACK)
+    val count = floor(max / step + STEP_SLACK) - first
     if (!(count >= 0 && count <= MAX_TICKS)) return emptyList()
     return List(count.toInt() + 1) { (first + it) * step }
 }
@@ -41,7 +43,9 @@ fun formatCoordinate(value: Double, decimals: Int = 6): String {
     val size = abs(value)
     if (size < ZERO) return "0"
     if (size >= SCI_UPPER || size < SCI_LOWER) {
-        val exponent = floor(log10(size)).toInt()
+        var exponent = floor(log10(size)).toInt()
+        // Phần định trị làm tròn lên 10 thì chuyển sang số mũ kế tiếp.
+        if (fixed(size / BASE.pow(exponent), decimals) == "10") exponent++
         return "${fixed(value / BASE.pow(exponent), decimals)}×10^$exponent"
     }
     return fixed(value, decimals)

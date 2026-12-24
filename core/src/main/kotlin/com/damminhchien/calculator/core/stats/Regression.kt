@@ -54,10 +54,10 @@ object Regression {
         val suu = u.sumOf { (it - meanU) * (it - meanU) }
         val svv = v.sumOf { (it - meanV) * (it - meanV) }
         val suv = u.indices.sumOf { (u[it] - meanU) * (v[it] - meanV) }
-        require(suu > SINGULAR_TOLERANCE * u.sumOf { it * it }) { "Các giá trị x phải khác nhau" }
+        require(u.any { it != u[0] }) { "Các giá trị x phải khác nhau" }
         val slope = suv / suu
         val intercept = meanV - slope * meanU
-        val r = if (svv > 0) (suv / sqrt(suu * svv)).coerceIn(-1.0, 1.0) else null
+        val r = if (v.any { it != v[0] }) (suv / sqrt(suu * svv)).coerceIn(-1.0, 1.0) else null
         return RegressionResult(type, if (logY) exp(intercept) else intercept, slope, null, r, r?.let { it * it })
     }
 
@@ -87,6 +87,6 @@ object Regression {
         val result = RegressionResult(RegressionType.QUADRATIC, a, b, c, null, null)
         val total = y.sumOf { (it - meanY) * (it - meanY) }
         val residual = x.indices.sumOf { (y[it] - result.predict(x[it])).pow(2) }
-        return result.copy(rSquared = if (total > 0) (1 - residual / total).coerceIn(0.0, 1.0) else null)
+        return result.copy(rSquared = if (y.any { it != y[0] }) (1 - residual / total).coerceIn(0.0, 1.0) else null)
     }
 }

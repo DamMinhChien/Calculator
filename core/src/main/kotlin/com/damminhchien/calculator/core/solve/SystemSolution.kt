@@ -17,8 +17,9 @@ sealed interface SystemSolution {
 fun solveLinearSystem(augmented: List<List<Double>>): SystemSolution {
     val unknowns = augmented[0].size - 1
     val reduced = reduce(augmented, unknowns)
-    val scale = max(1.0, reduced.rows.maxOf { abs(it.last()) })
-    val inconsistent = reduced.rows.drop(reduced.pivots.size).any { abs(it.last()) > RESIDUAL_TOLERANCE * scale }
+    val inconsistent = (reduced.pivots.size until reduced.rows.size).any {
+        abs(reduced.rows[it].last()) > RESIDUAL_TOLERANCE * max(1.0, reduced.magnitudes[it])
+    }
     return when {
         inconsistent -> SystemSolution.None
         reduced.pivots.size < unknowns -> SystemSolution.Infinite
