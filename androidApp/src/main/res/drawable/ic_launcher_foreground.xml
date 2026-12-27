@@ -1,5 +1,20 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#D5E5E4" android:pathData="M32,28h44v18h-44z" />
-    <path android:fillColor="#B18CFF" android:pathData="M32,52h12v11h-12zM48,52h12v11h-12zM32,68h12v11h-12zM48,68h12v11h-12z" />
-    <path android:fillColor="#E88B4E" android:pathData="M64,52h12v27h-12z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Thân máy tính trắng, màn hình và phím khoét theo màu nền -->
+    <path android:fillColor="#FFFFFF" android:pathData="M40,33h28a5,5 0 0 1 5,5v37a5,5 0 0 1 -5,5h-28a5,5 0 0 1 -5,-5v-37a5,5 0 0 1 5,-5z" />
+    <path android:fillColor="#3F4FD8" android:pathData="M40,39h28v11h-28zM40,54h5.5v5.5h-5.5zM47.5,54h5.5v5.5h-5.5zM55,54h5.5v5.5h-5.5zM62.5,54h5.5v5.5h-5.5zM40,62h5.5v5.5h-5.5zM47.5,62h5.5v5.5h-5.5zM55,62h5.5v5.5h-5.5zM40,70h5.5v5.5h-5.5zM47.5,70h5.5v5.5h-5.5zM55,70h5.5v5.5h-5.5zM62.5,62h5.5v13.5h-5.5z" />
+
+    <!-- Lá phong ba màu, cùng công thức với logo Keyboard -->
+    <group android:pivotX="72" android:pivotY="38" android:rotation="16">
+        <path android:fillColor="#3F4FD8" android:strokeColor="#3F4FD8" android:strokeWidth="2.8" android:strokeLineJoin="round" android:pathData="M72,21 L75,28.5 L81.5,27.5 L78.8,33.5 L86.5,36.5 L80.5,41 L82.2,46 L73,44 L73,53.5 L71,53.5 L71,44 L61.8,46 L63.5,41 L57.5,36.5 L65.2,33.5 L62.5,27.5 L69,28.5 Z" />
+        <group>
+            <clip-path android:pathData="M72,21 L75,28.5 L81.5,27.5 L78.8,33.5 L86.5,36.5 L80.5,41 L82.2,46 L73,44 L73,53.5 L71,53.5 L71,44 L61.8,46 L63.5,41 L57.5,36.5 L65.2,33.5 L62.5,27.5 L69,28.5 Z" />
+            <path android:fillColor="#9E948E" android:pathData="M56,20 L68,20 L66,55 L56,55 Z" />
+            <path android:fillColor="#E39D2B" android:pathData="M68,20 L76.5,20 L75,55 L66,55 Z" />
+            <path android:fillColor="#D9533F" android:pathData="M76.5,20 L88,20 L88,55 L75,55 Z" />
+        </group>
+    </group>
 </vector>
