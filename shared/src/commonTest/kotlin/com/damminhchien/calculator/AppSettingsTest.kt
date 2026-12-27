@@ -24,9 +24,19 @@ class AppSettingsTest {
             groupDigits = false,
             vibrate = false,
             keepScreenOn = true,
+            autoCheckUpdate = false,
+            notifyUpdate = true,
         )
         store.save(settings)
         assertEquals(settings, store.load())
+    }
+
+    @Test
+    fun updateSettingsDefaultToAutoCheckWithoutNotification() {
+        prefs.values.putAll(mapOf("autoCheckUpdate" to "no", "notifyUpdate" to 1))
+        val settings = store.load()
+        assertEquals(true, settings.autoCheckUpdate)
+        assertEquals(false, settings.notifyUpdate)
     }
 
     @Test

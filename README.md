@@ -26,6 +26,7 @@
 - **Máy tính:** bàn phím kiểu khoa học có SHIFT/ALPHA, phân số, lượng giác, log, căn, tổ hợp, biến nhớ, lịch sử, CALC, SOLVE, tích phân, đạo hàm, Σ, Π.
 - **Phương trình:** bậc 2, 3, 4; hệ 2–4 ẩn; bất phương trình bậc 2, 3.
 - **Ma trận** đến 4×4, **thống kê** một biến, hồi quy và phân phối, **bảng giá trị**, **đổi đơn vị**, **đồ thị** hàm số.
+- Kiểm tra cập nhật ngay trong ứng dụng (xem [Cập nhật](#cập-nhật)).
 
 Chưa có: số phức, vector, hệ cơ số, tính đại số có biến (CAS).
 
@@ -34,13 +35,18 @@ Chưa có: số phức, vector, hệ cơ số, tính đại số có biến (CAS
 Tải `calculator-<phiên bản>.apk` ở [Releases](https://github.com/DamMinhChien/Calculator/releases/latest), mở tệp và cho phép cài từ nguồn này. Cần Android 9 trở lên.
 Kiểm tra tệp: so `Get-FileHash <tệp>.apk -Algorithm SHA256` với tệp `.sha256` đi kèm.
 
+### Cập nhật
+
+Ứng dụng Android tự hỏi GitHub Releases xem có bản mới không khi bạn mở app, hoặc bấm **Cài đặt, Cập nhật, Kiểm tra cập nhật**. Có bản mới thì hộp thoại hiện ghi chú và nút **Tải về**.
+Tắt kiểm tra tự động ở cùng mục. Bật thêm **Thông báo khi có bản mới** (mặc định tắt) thì ứng dụng còn kiểm tra ngầm khoảng 12 giờ một lần và báo bằng thông báo. Ứng dụng chỉ gọi `api.github.com`, không gửi dữ liệu cá nhân.
+
 ### iOS
 
 Tải `Calculator.ipa` ở mục **Artifacts** (`calculator-ios-ipa`) của [lượt build iOS CI mới nhất](https://github.com/DamMinhChien/Calculator/actions/workflows/ios-ci.yml), rồi sideload bằng AltStore, SideStore hoặc Sideloadly. Cần iOS 16 trở lên. Bản iOS chưa được thử trên iPhone thật.
 
 ## Quyền riêng tư
 
-App không có quyền mạng, không thu thập dữ liệu. Chỉ xin quyền rung. [Chính sách đầy đủ](https://calculator.devtoools.tech/privacy.html).
+App không thu thập dữ liệu; tính toán chạy ngoại tuyến. Trên Android, quyền mạng chỉ dùng để kiểm tra bản phát hành mới (xem [Cập nhật](#cập-nhật)), quyền thông báo chỉ dùng để báo có bản mới và chỉ khi bạn bật. Ngoài ra app xin quyền rung. [Chính sách đầy đủ](https://calculator.devtoools.tech/privacy.html).
 
 ## Tự build từ mã nguồn
 

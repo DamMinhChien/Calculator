@@ -2,7 +2,9 @@ package com.damminhchien.calculator
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.window.ComposeUIViewController
+import com.damminhchien.calculator.update.AppActions
 import platform.Foundation.NSBundle
+import platform.Foundation.NSURL
 import platform.Foundation.NSUserDefaults
 import platform.UIKit.UIApplication
 import platform.UIKit.UIImpactFeedbackGenerator
@@ -52,7 +54,11 @@ private class IosDevice : Device {
     }
 }
 
+private fun openUrl(url: String) {
+    NSURL.URLWithString(url)?.let { UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null) }
+}
+
 @Suppress("FunctionName", "unused") // Swift gọi MainViewControllerKt.MainViewController().
 fun MainViewController() = ComposeUIViewController {
-    App(DefaultsStore("settings."), DefaultsStore("calculator."), IosDevice())
+    App(DefaultsStore("settings."), DefaultsStore("calculator."), IosDevice(), actions = AppActions(openUrl = ::openUrl))
 }

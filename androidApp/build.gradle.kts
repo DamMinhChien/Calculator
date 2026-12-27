@@ -60,4 +60,8 @@ configure<ApplicationExtension> {
 dependencies {
     implementation(project(":shared"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.compose.runtime)
+    implementation(libs.kotlinx.coroutines.android)
 }

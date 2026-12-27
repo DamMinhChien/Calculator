@@ -33,12 +33,20 @@ import com.damminhchien.calculator.core.NumberStyle
 import com.damminhchien.calculator.digitRange
 import com.damminhchien.calculator.ui.CalcColors
 import com.damminhchien.calculator.ui.ScreenScaffold
+import com.damminhchien.calculator.update.AppActions
 import com.damminhchien.calculator.withStyle
 
-private val sectionSpacing = 8.dp
+internal val sectionSpacing = 8.dp
+
 @Composable
-fun SettingsScreen(settings: AppSettings, onChange: (AppSettings) -> Unit, onBack: () -> Unit, versionName: String) {
-    ScreenScaffold(Screen.SETTINGS.title, onBack) { SettingsContent(settings, onChange, versionName) }
+fun SettingsScreen(
+    settings: AppSettings,
+    onChange: (AppSettings) -> Unit,
+    onBack: () -> Unit,
+    versionName: String,
+    actions: AppActions,
+) {
+    ScreenScaffold(Screen.SETTINGS.title, onBack) { SettingsContent(settings, onChange, versionName, actions) }
 }
 
 @Composable
@@ -46,14 +54,16 @@ private fun SettingsContent(
     settings: AppSettings,
     onChange: (AppSettings) -> Unit,
     versionName: String,
+    actions: AppActions,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(sectionSpacing)) {
+        actions.checkUpdate?.let { UpdateSection(settings, onChange, versionName, it, actions.openUrl) }
         CalculationSection(settings, onChange)
         FormatSection(settings, onChange)
         DeviceSection(settings, onChange)
         OutlinedButton(onClick = { onChange(AppSettings()) }, modifier = Modifier.fillMaxWidth()) { Text("Khôi phục mặc định") }
-        AboutSection(versionName)
+        AboutSection(versionName, actions.openUrl)
     }
 }
 
@@ -104,16 +114,7 @@ private fun DeviceSection(settings: AppSettings, onChange: (AppSettings) -> Unit
 }
 
 @Composable
-private fun AboutSection(versionName: String, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().padding(bottom = sectionSpacing), horizontalAlignment = Alignment.CenterHorizontally) {
-        SectionHeader("Thông tin")
-        Text("Máy tính khoa học", style = MaterialTheme.typography.titleMedium)
-        Text("Phiên bản $versionName", style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-@Composable
-private fun SectionHeader(title: String, modifier: Modifier = Modifier) {
+internal fun SectionHeader(title: String, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth().padding(top = sectionSpacing)) {
         HorizontalDivider()
         Text(title, color = CalcColors.accent, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = sectionSpacing))
@@ -145,7 +146,7 @@ private fun <T> Choice(
 }
 
 @Composable
-private fun SwitchRow(
+internal fun SwitchRow(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
