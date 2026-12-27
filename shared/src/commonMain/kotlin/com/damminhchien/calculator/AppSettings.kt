@@ -15,6 +15,8 @@ data class AppSettings(
     val groupDigits: Boolean = true,
     val vibrate: Boolean = true,
     val keepScreenOn: Boolean = false,
+    val autoCheckUpdate: Boolean = true,
+    val notifyUpdate: Boolean = false,
 ) {
     val formatOptions get() = FormatOptions(numberStyle, digits, groupDigits)
 
@@ -54,6 +56,8 @@ class SettingsStore(private val store: KeyValueStore) {
             groupDigits = store.boolean("group") ?: d.groupDigits,
             vibrate = store.boolean("vibrate") ?: d.vibrate,
             keepScreenOn = store.boolean("keepScreenOn") ?: d.keepScreenOn,
+            autoCheckUpdate = store.boolean("autoCheckUpdate") ?: d.autoCheckUpdate,
+            notifyUpdate = store.boolean("notifyUpdate") ?: d.notifyUpdate,
         )
     }
 
@@ -68,6 +72,8 @@ class SettingsStore(private val store: KeyValueStore) {
             "group" to s.groupDigits,
             "vibrate" to s.vibrate,
             "keepScreenOn" to s.keepScreenOn,
+            "autoCheckUpdate" to s.autoCheckUpdate,
+            "notifyUpdate" to s.notifyUpdate,
         ),
     )
 }

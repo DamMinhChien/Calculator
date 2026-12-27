@@ -26,17 +26,28 @@ import com.damminhchien.calculator.ui.matrix.MatrixScreen
 import com.damminhchien.calculator.ui.settings.SettingsScreen
 import com.damminhchien.calculator.ui.stats.StatisticsScreen
 import com.damminhchien.calculator.ui.table.TableScreen
+import com.damminhchien.calculator.ui.update.UpdateOverlay
+import com.damminhchien.calculator.update.AppActions
 
 @Composable
-fun App(settingsStore: KeyValueStore, calculatorStore: KeyValueStore, device: Device, modifier: Modifier = Modifier) {
+fun App(
+    settingsStore: KeyValueStore,
+    calculatorStore: KeyValueStore,
+    device: Device,
+    modifier: Modifier = Modifier,
+    actions: AppActions = AppActions(),
+) {
     val store = remember { SettingsStore(settingsStore) }
     val storage = remember { StoreStorage(calculatorStore) }
     var settings by remember { mutableStateOf(store.load()) }
     var screen by rememberSaveable { mutableStateOf(Screen.CALCULATOR) }
     val holder = rememberSaveableStateHolder()
-    val change: (AppSettings) -> Unit = {
-        settings = it
-        store.save(it)
+    // Mọi thay đổi (kể cả "Khôi phục mặc định") đi qua đây nên nền tảng luôn biết khi mục thông báo đổi.
+    val change: (AppSettings) -> Unit = { next ->
+        val notifyChanged = next.notifyUpdate != settings.notifyUpdate
+        settings = next
+        store.save(next)
+        if (notifyChanged) actions.onNotifyUpdateChange(next.notifyUpdate)
     }
     val back = { screen = Screen.CALCULATOR }
     val currentDevice by rememberUpdatedState(device)
@@ -54,10 +65,11 @@ fun App(settingsStore: KeyValueStore, calculatorStore: KeyValueStore, device: De
                         Screen.TABLE -> TableScreen(settings, back)
                         Screen.CONVERTER -> ConverterScreen(settings, back)
                         Screen.GRAPH -> GraphScreen(settings, back)
-                        Screen.SETTINGS -> SettingsScreen(settings, change, back, device.versionName)
+                        Screen.SETTINGS -> SettingsScreen(settings, change, back, device.versionName, actions)
                     }
                 }
             }
         }
+        UpdateOverlay(actions)
     }
 }

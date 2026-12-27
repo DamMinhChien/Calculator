@@ -4,9 +4,11 @@ android-compileSdk = "37"
 android-compileSdkMinor = "2"
 android-minSdk = "28"
 android-targetSdk = "35"
-android-versionCode = "1"
-android-versionName = "1.0.0"
+android-versionCode = "2"
+android-versionName = "1.0.1"
 androidx-activity = "1.13.0"
+androidx-core = "1.17.0"
+androidx-work = "2.12.0"
 detekt = "2.0.0-alpha.7"
 composeMultiplatform = "1.13.0"
 # Bộ icon extended của Compose Multiplatform dừng ở 1.7.3.
@@ -15,11 +17,17 @@ composeRules = "0.6.10"
 composeMaterial3 = "1.13.0"
 jvmTarget = "21"
 kotlin = "2.5.0"
+kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "androidx-work" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
 compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMaterial3" }

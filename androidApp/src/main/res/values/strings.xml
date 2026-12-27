@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Máy tính khoa học</string>
+    <string name="update_channel_name">Cập nhật</string>
+    <string name="update_notification_title">Có phiên bản mới %1$s</string>
+    <string name="update_notification_text">Chạm để xem ghi chú và tải về</string>
 </resources>
